@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blueprint">
+<head>
+<meta charset="UTF-8">
+<script>
+(function(){try{if(localStorage.getItem('rc-portfolio-theme')==='paper'){document.documentElement.removeAttribute('data-theme');}else{document.documentElement.setAttribute('data-theme','blueprint');}}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Rafael Cruz | Engineering Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f8f9fa; --paper2:#eef1f4; --line:#2b2f33; --line2:#8a8f95; --line3:#cdd3d9;
+  --text:#23272b; --dim:#444a50; --muted:#5b6168; --accent:#9b2f2a; --frame:#1f2327;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif; --sans:"Barlow",system-ui,sans-serif; --mono:"Share Tech Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(70,76,82,.13) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(70,76,82,.13) 1px,transparent 1px),
+    linear-gradient(rgba(70,76,82,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(70,76,82,.06) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px;
+}
+a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line2)}
+a:hover{border-bottom-color:var(--text)}
+.sheet{max-width:1180px;margin:18px auto;border:2px solid var(--line);padding:10px;position:relative}
+.inner{border:1px solid var(--line2);padding:0 34px}
+
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;height:54px;border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:13px;letter-spacing:.06em}
+nav .brand{border:0;font-size:14px}
+nav .links{display:flex;gap:24px}
+nav .links a{border:0;color:var(--dim)}
+nav .links a:hover{color:var(--text)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 296px;gap:28px 44px;align-items:start;padding:44px 0 36px;border-bottom:1px solid var(--line2)}
+.dwg{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;color:var(--muted);margin:0 0 12px}
+h1{font-family:var(--cond);font-weight:700;font-size:68px;line-height:.95;letter-spacing:.02em;text-transform:uppercase;margin:0 0 8px}
+.role{font-family:var(--cond);font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+.hook{font-size:19px;margin:0 0 12px;max-width:58ch}
+.bio{margin:0 0 22px;color:var(--dim);max-width:64ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--line);color:var(--text)}
+.btn:hover{background:rgba(43,47,51,.07);border-color:var(--line)}
+.btn.primary{background:var(--line);color:var(--paper)}
+.btn.primary:hover{background:#000;color:#fff}
+
+.plate{border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:14px;position:relative}
+.avatar{height:150px;border:1px dashed var(--line2);display:grid;place-items:center;position:relative;
+  background:
+   linear-gradient(var(--line3),var(--line3)) center/1px 100% no-repeat,
+   linear-gradient(var(--line3),var(--line3)) center/100% 1px no-repeat}
+.avatar b{font-family:var(--cond);font-size:58px;font-weight:600;letter-spacing:.06em;background:var(--paper);padding:0 12px;line-height:1.1}
+.avatar .dim-x{position:absolute;left:8px;right:8px;bottom:6px;border-top:1px solid var(--line2)}
+.avatar .dim-x::before,.avatar .dim-x::after{content:"";position:absolute;top:-4px;width:1px;height:8px;background:var(--line2)}
+.avatar .dim-x::before{left:0}.avatar .dim-x::after{right:0}
+table.tb{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
+table.tb th,table.tb td{border:1px solid var(--line2);padding:5px 8px;text-align:left;font-weight:400;vertical-align:top}
+table.tb th{color:var(--muted);width:86px;letter-spacing:.06em}
+
+/* sections */
+section{padding:36px 0 40px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:22px}
+.sec-head h2{font-family:var(--cond);font-weight:600;font-size:34px;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.sec-head .no{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.sec-head::after{content:"";flex:1;border-top:1px dashed var(--line2)}
+
+.frame{border:1px solid var(--line);position:relative;display:flex;flex-direction:column;background:rgba(255,255,255,.55)}
+.frame::before,.frame::after,.mk::before,.mk::after{content:"";position:absolute;width:9px;height:9px;border-color:var(--line);border-style:solid;pointer-events:none}
+.frame::before{top:-5px;left:-5px;border-width:1px 0 0 1px}
+.frame::after{top:-5px;right:-5px;border-width:1px 1px 0 0}
+.mk::before{bottom:-5px;left:-5px;border-width:0 0 1px 1px}
+.mk::after{bottom:-5px;right:-5px;border-width:0 1px 1px 0}
+.mk{position:absolute;inset:0;pointer-events:none}
+.pn{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--dim);padding:6px 12px;border-bottom:1px solid var(--line2)}
+.pn .st{color:var(--accent)}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line2);background:var(--paper2)}
+.media.has-photo{padding:8px;background:var(--paper)}
+.media.has-photo img{border:1px solid var(--frame);box-shadow:0 0 0 3px var(--paper),0 0 0 4px #b9b8b2}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.body h3{font-family:var(--cond);font-weight:600;font-size:26px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 2px;line-height:1.1}
+.sub{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0 0 10px;letter-spacing:.03em}
+.desc{margin:0 0 12px;font-size:15px;color:#2f3439}
+.credit{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.readmore{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:auto;align-self:flex-start}
+
+.featured{display:grid;grid-template-columns:1.4fr 1fr;margin-bottom:30px}
+.featured .media{border-bottom:0;border-right:1px solid var(--line2);aspect-ratio:auto}
+.featured .body h3{font-size:34px}
+table.bom{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;margin:0 0 14px}
+table.bom td{border-top:1px solid var(--line3);padding:5px 0;vertical-align:top}
+table.bom td.k{color:var(--muted);width:90px;letter-spacing:.06em}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;color:var(--dim)}
+.placeholder svg{width:64px;height:64px;stroke:var(--line);fill:none;stroke-width:1.1;stroke-dasharray:3 2}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.sk{border:1px solid var(--line2)}
+.sk h3{margin:0;font-family:var(--mono);font-weight:400;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-bottom:1px solid var(--line2);color:var(--accent)}
+.sk ol{list-style:none;margin:0;padding:0;counter-reset:i}
+.sk li{counter-increment:i;display:grid;grid-template-columns:42px 1fr;border-bottom:1px solid var(--line3);font-size:15px}
+.sk li:last-child{border-bottom:0}
+.sk li::before{content:counter(i,decimal-leading-zero);font-family:var(--mono);font-size:12.5px;color:var(--muted);border-right:1px solid var(--line3);padding:7px 0;text-align:center}
+.sk li span{padding:6px 12px}
+
+/* title block footer */
+.titleblock{margin:6px 0 0;border-top:2px solid var(--line);display:grid;grid-template-columns:1.4fr 1.6fr 1fr;font-family:var(--mono);font-size:12.5px}
+.titleblock > div{padding:10px 14px;border-right:1px solid var(--line2)}
+.titleblock > div:last-child{border-right:0}
+.titleblock .lbl{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--muted);margin-bottom:2px}
+.titleblock a{border-bottom-color:var(--line3)}
+.credit-line{font-size:12px;color:var(--muted);padding:10px 0 16px;margin:0}
+.credit-line a{color:var(--dim)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .featured{grid-template-columns:1fr}
+  .featured .media{border-right:0;border-bottom:1px solid var(--line2);aspect-ratio:16/10}
+  .grid,.skills{grid-template-columns:1fr 1fr}
+  .titleblock{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .hide-sm{display:none}
+  nav .brand{font-size:12px}
+  .sheet{margin:8px;padding:6px}
+  .inner{padding:0 16px}
+  h1{font-size:50px}
+  nav .links{gap:9px;font-size:11px}
+  nav{height:48px}
+  nav .brand{white-space:nowrap}
+  .grid,.skills{grid-template-columns:1fr}
+  .titleblock{grid-template-columns:1fr}
+  .titleblock > div{border-right:0;border-bottom:1px solid var(--line2)}
+}
+
+/* experience: revision table */
+.revwrap{border:1px solid var(--line);background:rgba(255,255,255,.55);position:relative}
+table.rev{width:100%;border-collapse:collapse;font-size:15px}
+table.rev th,table.rev td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line3);font-weight:400}
+table.rev thead th{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.1em;color:var(--muted);border-bottom:1px solid var(--line2);background:rgba(255,255,255,.5)}
+table.rev tbody tr:last-child td{border-bottom:0}
+table.rev td.rv,table.rev td.yr{font-family:var(--mono);font-size:13px}
+table.rev td.rv{color:var(--accent);width:52px;border-right:1px solid var(--line3);text-align:center}
+table.rev td.yr{width:190px;border-right:1px solid var(--line3);color:var(--text)}
+table.rev td.rl{font-weight:600;width:250px}
+table.rev td.org{width:230px;border-right:1px solid var(--line3);font-family:var(--mono);font-size:13px}
+table.rev td.rl{border-right:1px solid var(--line3)}
+table.rev td.note{color:var(--dim);font-size:14.5px}
+table.rev tr.now td{background:rgba(155,47,42,.05)}
+.revnote{font-family:var(--mono);font-size:12px;color:var(--muted);margin:8px 0 0;letter-spacing:.04em}
+.placeholder svg.code{width:150px;height:auto}
+.sw-note{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:6px 0 0;letter-spacing:.04em}
+@media (max-width:900px){
+  table.rev td.note{font-size:14px}
+  table.rev td.rl{width:auto}
+  table.rev td.org{width:auto}
+}
+@media (max-width:700px){
+  table.rev,table.rev tbody,table.rev tr,table.rev td{display:block;width:auto}
+  table.rev thead{display:none}
+  table.rev tr{display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--line2);padding:6px 0}
+  table.rev tbody tr:last-child{border-bottom:0}
+  table.rev td{border:0!important;padding:2px 12px}
+  table.rev td.rv{grid-row:1 / span 4;text-align:center;padding-top:4px;border-right:1px solid var(--line3)!important}
+  table.rev td.yr{grid-column:2;color:var(--muted)}
+  table.rev td.rl,table.rev td.org,table.rev td.note{grid-column:2}
+  table.rev td.yr{white-space:normal}
+}
+
+.grid.grid4{grid-template-columns:repeat(2,1fr)}
+.grid.grid4 .media{aspect-ratio:24/9}
+@media (max-width:700px){.grid.grid4{grid-template-columns:1fr}.grid.grid4 .media{aspect-ratio:16/10}}
+@media (max-width:600px){
+  nav{height:auto;min-height:54px;flex-wrap:wrap;gap:4px 12px;padding:8px 0}
+  nav .links{flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
+}
+
+/* ===== theme system: Light Drafting Paper (default) / Classic Navy Blueprint ===== */
+:root{
+  --steel:#1f4e79; --on-steel:#ffffff; --surface:rgba(255,255,255,.55); --surface-2:rgba(255,255,255,.5); --surface-3:rgba(255,255,255,.4);
+  --grid-a:rgba(70,76,82,.13); --grid-b:rgba(70,76,82,.06); --grid-lb:rgba(70,76,82,.08); --photo-edge:#b9b8b2; --desc:#2f3439;
+  --hover:rgba(31,78,121,.08); --tc-on:#d6e8fb;
+}
+html[data-theme="blueprint"]{
+  --paper:#0e243d; --paper2:#0b1e33; --line:#cfe6fb; --line2:#5f89b3; --line3:#2c4f73;
+  --text:#e6f2ff; --dim:#c3d9ee; --muted:#9dbcdb; --accent:#ff9a90; --frame:#7fa8cc;
+  --steel:#7dd3fc; --on-steel:#0e243d; --surface:rgba(125,211,252,.055); --surface-2:rgba(125,211,252,.05); --surface-3:rgba(125,211,252,.035);
+  --grid-a:rgba(125,211,252,.15); --grid-b:rgba(125,211,252,.065); --grid-lb:rgba(125,211,252,.08); --photo-edge:#4f7ba3; --desc:#d3e6f7;
+  --hover:rgba(125,211,252,.13); --tc-on:#0b3357;
+  color-scheme:dark;
+}
+body{background-image:
+  linear-gradient(var(--grid-a) 1px,transparent 1px),
+  linear-gradient(90deg,var(--grid-a) 1px,transparent 1px),
+  linear-gradient(var(--grid-b) 1px,transparent 1px),
+  linear-gradient(90deg,var(--grid-b) 1px,transparent 1px)}
+.frame,.idplate,.video,.metrics,.tabpanel,.shot,.notes,.access,table.spec{background-color:var(--surface)}
+.diagram,table.reg{background-color:var(--surface)}
+.stack li,.regmeta li{background-color:var(--surface-2)}
+.chip,.tab{background-color:var(--surface-3)}
+.desc{color:var(--desc)}
+.media.has-photo img,.shot .pic img,.picbtn img{box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--photo-edge)}
+
+/* steel blue = interactive controls, tabs, active states, links */
+a{color:var(--steel);border-bottom-color:var(--line2)}
+a:hover{border-bottom-color:var(--steel)}
+nav .brand{color:var(--text)}
+nav .links a{color:var(--steel)}
+nav .links a:hover{color:var(--text)}
+.btn{border-color:var(--steel);color:var(--steel)}
+.btn:hover{background:var(--hover);border-color:var(--steel);color:var(--steel)}
+.btn.primary{background:var(--steel);border-color:var(--steel);color:var(--on-steel)}
+.btn.primary:hover{background:var(--steel);border-color:var(--steel);color:var(--on-steel);filter:brightness(1.12)}
+.readmore{color:var(--steel)}
+.tab:hover,.chip:hover{border-color:var(--steel);color:var(--steel)}
+.tab[aria-selected="true"],.chip[aria-current="true"]{background-color:var(--steel);border-color:var(--steel);color:var(--on-steel)}
+.chip[aria-current="true"] .tc{color:var(--tc-on)}
+.lb .ctrls button{border-color:var(--steel);color:var(--steel)}
+.lb .ctrls button:hover{background:var(--steel);color:var(--on-steel)}
+.lb .box{background-image:linear-gradient(var(--grid-lb) 1px,transparent 1px),linear-gradient(90deg,var(--grid-lb) 1px,transparent 1px)}
+:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+
+/* theme toggle */
+nav .links{align-items:center}
+.theme-toggle{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--steel);background:transparent;color:var(--steel);padding:3px 4px;cursor:pointer;display:inline-flex;gap:2px;align-items:center;line-height:1.3}
+.theme-toggle span{padding:1px 6px}
+.theme-toggle .sep{padding:0;opacity:.7}
+.theme-toggle .on{background:var(--steel);color:var(--on-steel)}
+.theme-toggle:hover{background:var(--hover)}
+
+/* blueprint overrides for the inline SVG signal-flow drawing */
+html[data-theme="blueprint"] .diagram svg .ln,
+html[data-theme="blueprint"] .diagram svg .host,
+html[data-theme="blueprint"] .diagram svg .flow,
+html[data-theme="blueprint"] .diagram svg .flow2{stroke:#cfe6fb}
+html[data-theme="blueprint"] .diagram svg .box{fill:#12304f;stroke:#cfe6fb}
+html[data-theme="blueprint"] .diagram svg .opt{fill:#12304f;stroke:#7fa8cc}
+html[data-theme="blueprint"] .diagram svg .thin{stroke:#7fa8cc}
+html[data-theme="blueprint"] .diagram svg .t,
+html[data-theme="blueprint"] .diagram svg .h{fill:#e6f2ff}
+html[data-theme="blueprint"] .diagram svg .s{fill:#a9c8e4}
+html[data-theme="blueprint"] .diagram svg .r{fill:#ff9a90}
+html[data-theme="blueprint"] .diagram svg .lbl{fill:#0e243d}
+html[data-theme="blueprint"] .diagram svg marker path{fill:#cfe6fb}
+
+/* ===== homepage v2: MLPS view switcher, coin counter + roadmap, background ===== */
+.plate{justify-content:flex-start}
+.plate::before{content:"PORTRAIT / RC-000";font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--muted);border-bottom:1px dashed var(--line2);padding-bottom:8px}
+table.tb th{width:92px}
+.featured .media.switcher{display:flex;flex-direction:column;padding:10px;gap:8px}
+.viewtabs{display:flex;flex-wrap:wrap;gap:6px}
+.viewtab{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border:1px solid var(--steel);background:transparent;color:var(--steel);cursor:pointer;line-height:1.3}
+.viewtab:hover{background:var(--hover)}
+.viewtab[aria-selected="true"]{background:var(--steel);color:var(--on-steel)}
+.switcher .viewpic{flex:0 0 auto;aspect-ratio:16/9;width:100%;margin:auto 0;position:relative;display:flex;background:#0a1624}
+.viewpic [hidden]{display:none !important}
+.viewpic video{width:100%;height:100%;object-fit:contain;display:block;background:#0a1624;border:1px solid var(--frame);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--photo-edge)}
+.vid-play-overlay{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.92);background:rgba(14,36,61,.78);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.38);transition:transform .16s ease,background .16s ease}
+.vid-play-overlay:hover,.vid-play-overlay:focus-visible{transform:scale(1.07);background:rgba(31,78,121,.92);outline:none}
+.vid-play-overlay svg{width:24px;height:24px;margin-left:3px;fill:currentColor}
+.card-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:auto;padding-top:14px}
+.card-actions .btn{padding:8px 14px;font-size:12.5px}
+.planned-frame{margin-top:22px}
+.planned-grid{display:grid;grid-template-columns:repeat(2,1fr)}
+.planned-item{padding:16px 18px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);display:flex;flex-direction:column;gap:6px}
+.planned-item:nth-child(2n){border-right:none}
+.planned-item:nth-last-child(-n+2){border-bottom:none}
+.planned-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted)}
+.planned-tag{color:var(--steel);border:1px solid var(--steel);padding:1px 6px;font-size:10.5px;letter-spacing:.08em}
+.planned-tag.in-progress{color:#b45309;border-color:#b45309;background:rgba(180,83,9,.09);font-weight:700}
+html[data-theme="blueprint"] .planned-tag.in-progress{color:#fbbf24;border-color:#fbbf24;background:rgba(251,191,36,.12)}
+.planned-tag.shipped{color:#15803d;border-color:#15803d;background:rgba(21,128,61,.09);font-weight:700}
+html[data-theme="blueprint"] .planned-tag.shipped{color:#34d399;border-color:#34d399;background:rgba(52,211,153,.12)}
+.pn .st{display:inline-flex;align-items:center;gap:8px}
+.planned-item h4{margin:2px 0 0;font-size:16px;line-height:1.3;color:var(--text)}
+.planned-item p{margin:0;font-size:13.5px;line-height:1.5;color:var(--dim)}
+.planned-row{display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:start;margin-top:4px}
+.planned-thumb{width:68px;height:68px;border:1px solid var(--line2);background:var(--paper2);display:flex;align-items:center;justify-content:center;color:var(--steel)}
+.planned-thumb svg{width:54px;height:54px;display:block}
+.planned-thumb.in-progress{border-color:#b45309;color:#b45309}
+html[data-theme="blueprint"] .planned-thumb.in-progress{border-color:#fbbf24;color:#fbbf24}
+.planned-info{display:flex;flex-direction:column;gap:5px;min-width:0}
+@media (max-width:760px){
+  .planned-grid{grid-template-columns:1fr}
+  .planned-item{border-right:none;border-bottom:1px solid var(--line2)}
+  .planned-item:last-child{border-bottom:none}
+}
+
+.switcher .viewpic img{width:100%;height:100%;object-fit:contain;object-position:center;background:#0a1624;transition:opacity .18s ease}
+.switcher .viewpic img.fade{opacity:0}
+.viewcap{font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--dim);margin:0;display:grid;grid-template-columns:58px 1fr;gap:8px;min-height:2.6em}
+.viewcap b{font-weight:400;color:var(--accent);letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){.switcher .viewpic img{transition:none}}
+
+.cb .cbrow{display:grid;grid-template-columns:1fr 1fr;flex:1}
+.cb .media{border-bottom:0;border-right:1px solid var(--line2);aspect-ratio:auto;min-height:240px}
+.cb .media img{object-fit:cover}
+.roadmap .rmlist,.bglist{list-style:none;margin:0;padding:6px 16px 10px}
+.roadmap .rmlist li,.bglist li{display:grid;grid-template-columns:38px 1fr;gap:8px;padding:11px 0;border-bottom:1px solid var(--line3)}
+.roadmap .rmlist li:last-child{border-bottom:0}
+.roadmap .rmlist .k,.bglist .k{font-family:var(--mono);font-size:12.5px;color:var(--accent);padding-top:3px}
+.roadmap .rmlist b,.bglist b{display:block;font-family:var(--cond);font-weight:600;font-size:21px;letter-spacing:.03em;text-transform:uppercase;line-height:1.15;margin-bottom:3px}
+.roadmap .rmlist span:not(.k),.bglist span:not(.k){display:block;font-size:14.5px;color:var(--dim)}
+.bgwrap{background-color:var(--surface)}
+.bglist{padding:6px 18px 4px}
+.bglist li:last-child{border-bottom:0}
+.bglist b{font-size:23px}
+.bglist span:not(.k){font-size:15.5px}
+.bgfoot{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;margin:0;padding:10px 18px;border-top:1px solid var(--line2);color:var(--muted)}
+@media (max-width:700px){
+  .cb .cbrow{grid-template-columns:1fr}
+  .cb .media{border-right:0;border-bottom:1px solid var(--line2);aspect-ratio:16/10;min-height:0}
+}
+
+@media (min-width:701px){
+  .cb .cbrow{grid-template-columns:1fr}
+  .cb .media{border-right:0;border-bottom:1px solid var(--line2);aspect-ratio:auto;min-height:0}
+  .cb .media img{width:100%;height:auto;object-fit:cover}
+}
+@media (max-width:900px){
+  .featured .media.switcher{aspect-ratio:auto}
+  .switcher .viewpic{flex:none;aspect-ratio:16/9}
+}
+
+/* ===== homepage v3: headshot, email + copy, status ===== */
+.plate-photo{margin:0;border:1px solid var(--line);background:var(--paper2);line-height:0}
+.plate-photo img{display:block;width:100%;height:auto;aspect-ratio:640/930;object-fit:cover;object-position:center bottom}
+.spec-strip{grid-column:1 / -1;border:1px solid var(--line);background:var(--paper)}
+.spec-head{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--muted);padding:8px 14px;border-bottom:1px dashed var(--line2);display:flex;justify-content:space-between;gap:12px}
+.spec-grid{display:grid;grid-template-columns:repeat(5,1fr)}
+.spec-cell{padding:10px 12px;border-right:1px solid var(--line2);display:flex;flex-direction:column;gap:4px}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-family:var(--mono);font-size:11px;letter-spacing:.09em;color:var(--muted)}
+.spec-v{font-family:var(--mono);font-size:12px;line-height:1.45;color:var(--text)}
+@media (max-width:860px){
+  .spec-grid{grid-template-columns:1fr}
+  .spec-cell{border-right:none;border-bottom:1px solid var(--line2)}
+  .spec-cell:last-child{border-bottom:none}
+}
+
+.btns{align-items:center}
+.emailrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+.emailrow .ek{color:var(--muted);letter-spacing:.1em;font-size:12px}
+.emailrow .emailaddr{color:var(--steel);border-bottom:1px solid var(--steel)}
+.emailrow .emailaddr:hover{color:var(--text);border-bottom-color:var(--text)}
+.copybtn{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--steel);background:transparent;color:var(--steel);cursor:pointer;line-height:1.3;min-width:104px;text-align:center}
+.copybtn:hover{background:var(--hover)}
+.copybtn.done{background:var(--steel);color:var(--on-steel)}
+table.tb tr:first-child td{color:var(--text)}
+@media (max-width:900px){
+  .plate-photo{max-width:300px}
+}
+</style>
+</head>
+<body>
+<div class="sheet"><div class="inner">
+<nav>
+  <a class="brand" href="#">RAFAEL CRUZ<span class="hide-sm"> / ENGINEERING PORTFOLIO</span></a>
+  <div class="links"><a href="#projects">PROJECTS</a><a href="#background">BACKGROUND</a><a href="#skills">SKILLS</a><a href="https://github.com/rafaeluzzi">GITHUB</a><a href="https://www.linkedin.com/in/rafaelcz222/">LINKEDIN</a><a href="mailto:rafaelcruz08@gmail.com">EMAIL</a><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Drawing theme: switch between Light Drafting Paper and Classic Navy Blueprint" title="Switch between Light Drafting Paper and Classic Navy Blueprint"><span data-tm="blueprint">Blueprint</span><span class="sep">/</span><span data-tm="paper">Paper</span></button>
+</div>
+</nav>
+
+<section class="hero" style="padding-top:44px">
+  <div>
+    <p class="dwg">DWG NO. RC-000 &middot; SHEET 1 OF 1 &middot; RALEIGH, NC</p>
+    <h1>Rafael Cruz</h1>
+    <p class="role">Automation, Controls &amp; Industrial Software</p>
+    <p class="hook">I connect software to real equipment: SCADA, PLCs, and embedded hardware.</p>
+    <p class="bio">Software systems engineer applying full-stack reliability, APIs, and real-time architecture to industrial control systems and 3D digital twins, paired with hands-on electrical and PLC lab training in Raleigh, NC.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">Projects</a>
+      <a class="btn" href="#skills">Skills</a>
+      <a class="btn" href="https://github.com/rafaeluzzi">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/rafaelcz222/">LinkedIn</a>
+    </div>
+    <div class="emailrow">
+      <span class="ek">EMAIL</span>
+      <a class="emailaddr" href="mailto:rafaelcruz08@gmail.com">rafaelcruz08@gmail.com</a>
+      <button type="button" class="copybtn" id="copy-email" data-email="rafaelcruz08@gmail.com" aria-label="Copy email address rafaelcruz08@gmail.com to clipboard"><span class="copytxt" aria-live="polite">Copy email</span></button>
+    </div>
+  </div>
+  <aside class="plate">
+    <figure class="plate-photo"><img src="img/rafael-cruz.jpg" width="640" height="870" alt="Portrait of Rafael Cruz" decoding="async"></figure>
+  </aside>
+  <div class="spec-strip" aria-label="Engineering specification plate">
+    <div class="spec-head"><span>SPEC PLATE / RC-000</span><span>RALEIGH / RTP, NC</span></div>
+    <div class="spec-grid">
+      <div class="spec-cell"><span class="spec-k">STATUS</span><span class="spec-v">OPEN TO CONTROLS, SCADA &amp; AUTOMATION ROLES (RALEIGH / RTP, NC)</span></div>
+      <div class="spec-cell"><span class="spec-k">FOCUS</span><span class="spec-v">SCADA, PLCS, 3D DIGITAL TWINS, EMBEDDED, AI AGENT ORCHESTRATION</span></div>
+      <div class="spec-cell"><span class="spec-k">STACK</span><span class="spec-v">IGNITION, MODBUS TCP, EMBEDDED C, PYTHON, JAVASCRIPT / TS, SQL</span></div>
+      <div class="spec-cell"><span class="spec-k">EXPERIENCE</span><span class="spec-v">PRODUCTION SOFTWARE SYSTEMS, APIS, REAL-TIME DATA PLATFORMS</span></div>
+      <div class="spec-cell"><span class="spec-k">OT TRAINING</span><span class="spec-v">ELECTRONIC ENGINEERING TECHNOLOGY, WAKE TECH<br><span style="white-space:nowrap">4.0 GPA &middot; IN PROGRESS</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-head"><h2>Projects</h2><span class="no">ASSY 01</span></div>
+
+  <article class="frame featured"><span class="mk"></span>
+    <div class="media has-photo switcher">
+      <div class="viewtabs" role="tablist" aria-label="Multi-Loop Process Simulator views">
+        <button type="button" class="viewtab" role="tab" id="vt-vid" aria-controls="mlps-view-panel" aria-selected="true" tabindex="0" data-kind="video" data-cap="Side-by-side 1080p demo: 3D digital twin synchronized live with Ignition 8.1 Perspective over Modbus TCP.">Demo Video</button>
+        <button type="button" class="viewtab" role="tab" id="vt-3d" aria-controls="mlps-view-panel" aria-selected="false" tabindex="-1" data-src="projects/mlps/img/01-line-3d-overview.png" data-alt="3D Full-Plant view of the Multi-Loop Process Simulator showing the Filtration, Mixing, Reactor and Bottling stations" data-cap="Full-plant 3D view of the 4-station line: Filtration, Mixing, Reactor and Bottling.">3D Twin</button>
+        <button type="button" class="viewtab" role="tab" id="vt-ign" aria-controls="mlps-view-panel" aria-selected="false" tabindex="-1" data-src="projects/mlps/img/08-ignition-perspective-overview.png" data-alt="Ignition 8.1 Perspective full-line SCADA overview of Filtration, Mixing, Reactor and Bottling connected over Modbus TCP" data-cap="Ignition 8.1 Perspective SCADA overview: 9 UDTs and 307 tags polling all four Modbus TCP stations live.">Ignition SCADA</button>
+        <button type="button" class="viewtab" role="tab" id="vt-alm" aria-controls="mlps-view-panel" aria-selected="false" tabindex="-1" data-src="projects/mlps/img/04-training-fault-alarm.png" data-alt="ISA-101 Control Room HMI showing an active Filtration low filter flow warning on the P&amp;ID and ISA-18.2 alarm banner" data-cap="ISA-101 Control Room HMI with live ISA-18.2 fault alarm banner and P&amp;ID highlight during fault injection.">ISA-101 Alarm</button>
+        <button type="button" class="viewtab" role="tab" id="vt-pi" aria-controls="mlps-view-panel" aria-selected="false" tabindex="-1" data-src="projects/mlps/img/09-pi5-ignition-bench.png" data-alt="Raspberry Pi 5 kiosk running the 3D simulator beside a laptop running the Ignition Perspective SCADA overview" data-cap="Physical hardware bench: Raspberry Pi 5 kiosk running the 3D twin beside Ignition 8.1 Perspective over Modbus TCP.">Raspberry Pi 5 Bench</button>
+      </div>
+      <div class="viewpic" id="mlps-view-panel" role="tabpanel" aria-labelledby="vt-vid">
+        <video id="mlps-view-video" controls playsinline preload="none" poster="projects/mlps/media/demo-poster.png">
+          <source src="projects/mlps/media/mlps-demo-1080p.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="vid-play-overlay" id="mlps-play-btn" aria-label="Play Multi-Loop Process Simulator demo video"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg></button>
+        <img id="mlps-view-img" src="projects/mlps/img/01-line-3d-overview.png" alt="3D Full-Plant view of the Multi-Loop Process Simulator showing the Filtration, Mixing, Reactor and Bottling stations" hidden>
+      </div>
+      <p class="viewcap" id="mlps-view-cap" aria-live="polite"><b>DEMO</b><span>Side-by-side 1080p demo: 3D digital twin synchronized live with Ignition 8.1 Perspective over Modbus TCP.</span></p>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div class="pn"><span>P/N RC-101 &middot; FEATURED</span><span class="st"><span>MODBUS TCP</span><span class="planned-tag shipped">SHIPPED</span></span></div>
+      <div class="body">
+        <h3>Multi-Loop Process Simulator: 3D Digital Twin &amp; SCADA Trainer</h3>
+        <p class="sub">4-STATION PROCESS LINE &middot; ISA-101 / ISA-18.2 &middot; IGNITION 8.1 PERSPECTIVE</p>
+        <p class="desc">A 3D 4-station industrial process digital twin with fault &amp; commissioning training tracks. It runs standalone with ISA-101 operator screens and ISA-18.2 alarms, or over Modbus TCP with Ignition 8.1 Perspective and any SCADA/HMI. Each station is its own Modbus TCP server, so SCADA software connects like it would to plant equipment.</p>
+        <table class="bom">
+          <tr><td class="k">PLATFORM</td><td>Three.js 3D, Node.js</td></tr>
+          <tr><td class="k">DEPLOY</td><td>Single PC, two-PC LAN, or Raspberry Pi</td></tr>
+          <tr><td class="k">BUS</td><td>Modbus TCP, 4 independent unit IDs (1 to 4)</td></tr>
+          <tr><td class="k">SCADA</td><td>Ignition 8.1 Perspective (9 UDTs, 307 tags), VTScada, or any Modbus TCP SCADA/HMI</td></tr>
+          <tr><td class="k">TRAINING</td><td>Operator fault troubleshooting and Integrator commissioning tracks</td></tr>
+        </table>
+        <div class="card-actions">
+          <a class="btn primary" href="projects/mlps/index.html">Open case study &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="frame planned-frame"><span class="mk"></span>
+    <div class="pn"><span>ON THE BENCH / PLANNED</span><span class="st">ENGINEERING ROADMAP &middot; 4 BUILDS</span></div>
+    <div class="planned-grid">
+      <div class="planned-item">
+        <div class="planned-top"><span>P/N RC-102 &middot; 01</span><span class="planned-tag in-progress">IN PROGRESS</span></div>
+        <div class="planned-row">
+          <div class="planned-thumb in-progress" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="5" width="54" height="54" stroke="var(--line2)" stroke-dasharray="3 3" stroke-width="1.2"/>
+              <line x1="12" y1="51" x2="34" y2="51"/>
+              <rect x="16" y="45" width="14" height="6"/>
+              <line x1="23" y1="45" x2="18" y2="28"/>
+              <circle cx="18" cy="28" r="2.6" fill="var(--paper2)"/>
+              <line x1="20" y1="26" x2="37" y2="17"/>
+              <circle cx="37" cy="17" r="2.6" fill="var(--paper2)"/>
+              <line x1="39" y1="19" x2="46" y2="28"/>
+              <path d="M43 32 L46 28 L50 32"/>
+              <rect x="42" y="42" width="10" height="9" stroke="var(--line2)"/>
+            </svg>
+          </div>
+          <div class="planned-info">
+            <h4>6-Axis Cobot Code-Policy &amp; PLC Guardrail Workcell</h4>
+            <p>6-axis collaborative robot workcell running offline AI-synthesized, pure-Python OpenCV visuomotor policies (zero AI inference at execution) gated by an automated safety verifier, PLC interlocks (E-stop, zone limits, permissives), and Ignition SCADA fault reporting.</p>
+          </div>
+        </div>
+      </div>
+      <div class="planned-item">
+        <div class="planned-top"><span>P/N RC-103 &middot; 02</span><span class="planned-tag">PLANNED</span></div>
+        <div class="planned-row">
+          <div class="planned-thumb" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="9" width="44" height="34" rx="2"/>
+              <line x1="6" y1="17" x2="50" y2="17" stroke="var(--line2)"/>
+              <rect x="11" y="22" width="14" height="15" stroke="var(--line2)"/>
+              <rect x="29" y="22" width="16" height="6" stroke="var(--line2)"/>
+              <line x1="29" y1="33" x2="41" y2="33" stroke="var(--line2)"/>
+              <circle cx="48" cy="45" r="10" fill="var(--paper2)"/>
+              <polyline points="43.5,45 46.8,48.3 53,41.8"/>
+            </svg>
+          </div>
+          <div class="planned-info">
+            <h4>Ignition Perspective AI Build &amp; Verification Harness</h4>
+            <p>Spec-driven CLI and local verification workbench that generates native Ignition 8.1 Perspective views and UDTs from tag exports or Modbus maps, enforces schema, tag-binding, and ISA-101 lint gates, and runs automated Playwright fault-state checks on a live dev Gateway.</p>
+          </div>
+        </div>
+      </div>
+      <div class="planned-item">
+        <div class="planned-top"><span>P/N RC-104 &middot; 03</span><span class="planned-tag">PLANNED</span></div>
+        <div class="planned-row">
+          <div class="planned-thumb" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="22" cy="17" rx="13" ry="5"/>
+              <path d="M9 17 V45 C9 48 15 50 22 50 C29 50 35 48 35 45 V17"/>
+              <path d="M9 27 C9 30 15 32 22 32 C29 32 35 30 35 27" stroke="var(--line2)"/>
+              <path d="M9 36 C9 39 15 41 22 41 C29 41 35 39 35 36" stroke="var(--line2)"/>
+              <line x1="35" y1="32" x2="46" y2="32"/>
+              <circle cx="51" cy="21" r="4"/>
+              <circle cx="51" cy="32" r="4"/>
+              <circle cx="51" cy="43" r="4"/>
+              <line x1="46" y1="21" x2="46" y2="43" stroke="var(--line2)"/>
+            </svg>
+          </div>
+          <div class="planned-info">
+            <h4>OPC UA, SQL Historian &amp; OT Validation Lab</h4>
+            <p>Layered onto MLPS + Ignition: TLS OPC UA server bridge, PostgreSQL/MySQL Tag Historian, segmented Purdue OT network, 21 CFR Part 11-style audit trails, and an automated HIL fault-injection FAT/SAT test harness.</p>
+          </div>
+        </div>
+      </div>
+      <div class="planned-item">
+        <div class="planned-top"><span>P/N RC-105 &middot; 04</span><span class="planned-tag">PLANNED</span></div>
+        <div class="planned-row">
+          <div class="planned-thumb" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="9" y1="10" x2="9" y2="54"/>
+              <line x1="55" y1="10" x2="55" y2="54"/>
+              <line x1="9" y1="22" x2="18" y2="22"/>
+              <line x1="18" y1="16" x2="18" y2="28"/>
+              <line x1="25" y1="16" x2="25" y2="28"/>
+              <line x1="25" y1="22" x2="42" y2="22"/>
+              <path d="M44 16 A6 6 0 0 0 44 28"/>
+              <path d="M48 16 A6 6 0 0 1 48 28"/>
+              <line x1="50" y1="22" x2="55" y2="22"/>
+              <line x1="9" y1="42" x2="18" y2="42" stroke="var(--line2)"/>
+              <line x1="18" y1="36" x2="18" y2="48" stroke="var(--line2)"/>
+              <line x1="25" y1="36" x2="25" y2="48" stroke="var(--line2)"/>
+              <line x1="17" y1="47" x2="26" y2="37" stroke="var(--line2)"/>
+              <line x1="25" y1="42" x2="42" y2="42" stroke="var(--line2)"/>
+              <path d="M44 36 A6 6 0 0 0 44 48" stroke="var(--line2)"/>
+              <path d="M48 36 A6 6 0 0 1 48 48" stroke="var(--line2)"/>
+              <line x1="50" y1="42" x2="55" y2="42" stroke="var(--line2)"/>
+            </svg>
+          </div>
+          <div class="planned-info">
+            <h4>Allen-Bradley / Studio 5000 PLC &amp; FactoryTalk HMI</h4>
+            <p>Production-style Rockwell control package: reusable Studio 5000 AOIs and UDTs, ISA-88/PackML state machine, Cause-and-Effect interlock/alarm matrix, electrical I/O CAD schematics, and FactoryTalk HMI verified on physical hardware.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="background">
+  <div class="sec-head"><h2>Engineering Background</h2><span class="no">NOTES</span></div>
+  <div class="bgwrap frame"><span class="mk"></span>
+    <ol class="bglist">
+      <li><span class="k">01</span><div><b>Production Software &amp; Real-Time Data Platforms</b><span>Architected and shipped production web, mobile, and cloud platforms across startups reaching millions of users: high-traffic marketplaces, real-time video and data-collection systems, analytics backends, and relational database architectures (PostgreSQL, MySQL, REST APIs) owned end to end.</span></div></li>
+      <li><span class="k">02</span><div><b>Real-Time &amp; Embedded Systems</b><span>Deterministic, event-driven systems where timing and uptime matter: coupled process physics and PID control loops, bare-metal C firmware on AVR microcontrollers, Embedded Linux edge deployment on Raspberry Pi, and bench-verified electrical and sensor I/O.</span></div></li>
+      <li><span class="k">03</span><div><b>Industrial Automation &amp; SCADA</b><span>Applying production software architecture directly to Operational Technology: Ignition 8.1 Perspective UDTs and tag hierarchies, vendor-neutral Modbus TCP register maps, ISA-101/ISA-18.2 alarm and HMI design, VTScada interoperability, and hands-on PLC and electronics lab training (4.0 GPA).</span></div></li>
+      <li><span class="k">04</span><div><b>Spec-Driven AI Agent Development</b><span>After years of hand-coding production software, I lead spec-driven, test-verified AI-agent workflows: defining system architecture, register and API contracts, automated tests, and CI/CD gates, then reviewing and verifying every change before merge.</span></div></li>
+    </ol>
+    <p class="bgfoot">Full career history on <a href="https://www.linkedin.com/in/rafaelcz222/">LinkedIn &rarr;</a> &nbsp;&middot;&nbsp; Prior software repos on <a href="https://github.com/rafaeluzzi">GitHub &rarr;</a></p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-head"><h2>Skills</h2><span class="no">PARTS LIST</span></div>
+  <div class="skills">
+    <div class="sk"><h3>Controls &amp; SCADA</h3><ol><li><span>Ignition 8.1 Perspective</span></li><li><span>Modbus TCP</span></li><li><span>ISA-101 / ISA-18.2</span></li><li><span>PID Control</span></li><li><span>PLC / Ladder Logic</span></li><li><span>VTScada</span></li></ol></div>
+    <div class="sk"><h3>Software</h3><ol><li><span>Embedded C</span></li><li><span>Python</span></li><li><span>JavaScript / TypeScript / Node.js</span></li><li><span>SQL &amp; Databases (PostgreSQL, MySQL)</span></li><li><span>Spec-Driven AI Agent Orchestration</span></li><li><span>Automated Testing &amp; CI/CD Pipelines</span></li></ol></div>
+    <div class="sk"><h3>Hardware &amp; Bench</h3><ol><li><span>Industrial Sensors &amp; Actuators</span></li><li><span>Electrical &amp; I/O Wiring</span></li><li><span>DC/AC Circuit Analysis</span></li><li><span>Bench Diagnostics (DMM, Oscilloscope)</span></li><li><span>Embedded Linux (Raspberry Pi)</span></li><li><span>Microcontrollers (AVR)</span></li></ol></div>
+  </div>
+</section>
+
+<div class="titleblock">
+  <div><span class="lbl">TITLE</span>RAFAEL CRUZ PORTFOLIO<br><span style="color:var(--dim)">Automation, Controls &amp; Industrial Software</span></div>
+  <div><span class="lbl">CONTACT</span>LINKEDIN: <a href="https://www.linkedin.com/in/rafaelcz222/">linkedin.com/in/rafaelcz222</a><br>EMAIL: <a href="mailto:rafaelcruz08@gmail.com">rafaelcruz08@gmail.com</a><br>GITHUB: <a href="https://github.com/rafaeluzzi">github.com/rafaeluzzi</a></div>
+  <div><span class="lbl">DWG NO. / REV</span>RC-000 / A<br><span class="lbl" style="margin-top:6px">SCALE</span>NTS</div>
+</div>
+<p class="credit-line">Layout inspired by the <a href="https://lowinertia.com">Free-To-Engineer</a> portfolio template by lowinertia.com, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div></div>
+<script>
+(function(){
+  var root = document.documentElement, btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function paint(){
+    var bp = root.getAttribute('data-theme') === 'blueprint';
+    btn.setAttribute('aria-pressed', bp ? 'true' : 'false');
+    btn.querySelector('[data-tm="paper"]').className = bp ? '' : 'on';
+    btn.querySelector('[data-tm="blueprint"]').className = bp ? 'on' : '';
+  }
+  btn.addEventListener('click', function(){
+    var bp = root.getAttribute('data-theme') === 'blueprint';
+    if (bp) root.removeAttribute('data-theme'); else root.setAttribute('data-theme','blueprint');
+    try { localStorage.setItem('rc-portfolio-theme', bp ? 'paper' : 'blueprint'); } catch(e){}
+    paint();
+  });
+  window.addEventListener('storage', function(e){
+    if (e.key !== 'rc-portfolio-theme') return;
+    if (e.newValue === 'paper') root.removeAttribute('data-theme'); else root.setAttribute('data-theme','blueprint');
+    paint();
+  });
+  paint();
+})();
+</script>
+<script>
+(function(){
+  var list = document.querySelector('.viewtabs');
+  if (!list) return;
+  var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+  var vid = document.getElementById('mlps-view-video'), playBtn = document.getElementById('mlps-play-btn'), img = document.getElementById('mlps-view-img'), cap = document.getElementById('mlps-view-cap'), panel = document.getElementById('mlps-view-panel');
+  if (vid && playBtn) {
+    playBtn.addEventListener('click', function(){ vid.play(); });
+    vid.addEventListener('play', function(){ playBtn.hidden = true; });
+    vid.addEventListener('ended', function(){ playBtn.hidden = false; });
+  }
+  tabs.forEach(function(t){ var s = t.getAttribute('data-src'); if (s) { var im = new Image(); im.src = s; } });
+  function select(t, focus){
+    tabs.forEach(function(x){ var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', t.id);
+    var isVid = t.getAttribute('data-kind') === 'video';
+    if (isVid) {
+      img.hidden = true;
+      if (vid) vid.hidden = false;
+      if (playBtn && vid) playBtn.hidden = !vid.paused;
+    } else {
+      if (vid) { try { vid.pause(); } catch(e){} vid.hidden = true; }
+      if (playBtn) playBtn.hidden = true;
+      img.hidden = false;
+      var src = t.getAttribute('data-src');
+      if (img.getAttribute('src') !== src) {
+        img.classList.add('fade');
+        var pre = new Image(); pre.src = src;
+        var done = function(){ img.src = src; img.alt = t.getAttribute('data-alt'); img.classList.remove('fade'); };
+        if (pre.complete) done(); else { pre.onload = done; pre.onerror = done; }
+      }
+    }
+    cap.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = isVid ? 'DEMO' : ('VIEW 0' + tabs.indexOf(t));
+    var sp = document.createElement('span'); sp.textContent = t.getAttribute('data-cap');
+    cap.appendChild(b); cap.appendChild(sp);
+    if (focus) t.focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ select(t); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); select(n, true); }
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var btn = document.getElementById('copy-email');
+  if (!btn) return;
+  var txt = btn.querySelector('.copytxt'), email = btn.getAttribute('data-email'), timer = null;
+  function fallback(t){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  function show(msg){
+    txt.textContent = msg; btn.classList.toggle('done', msg === 'Copied');
+    clearTimeout(timer); timer = setTimeout(function(){ txt.textContent = 'Copy email'; btn.classList.remove('done'); }, 1800);
+  }
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(email).then(function(){ show('Copied'); }, function(){ show(fallback(email) ? 'Copied' : 'Press Ctrl+C'); });
+    } else {
+      show(fallback(email) ? 'Copied' : 'Press Ctrl+C');
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blueprint">
+<head>
+<meta charset="UTF-8">
+<script>
+(function(){try{if(localStorage.getItem('rc-portfolio-theme')==='paper'){document.documentElement.removeAttribute('data-theme');}else{document.documentElement.setAttribute('data-theme','blueprint');}}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Multi-Loop Process Simulator: 3D Digital Twin &amp; SCADA Trainer | Rafael Cruz</title>
+<meta name="description" content="A 3D 4-station industrial process digital twin with fault and commissioning training tracks. Runs standalone or over Modbus TCP with Ignition 8.1 Perspective, VTScada, and any SCADA/HMI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+
+
+:root{
+  --paper:#f8f9fa; --paper2:#eef1f4; --line:#2b2f33; --line2:#8a8f95; --line3:#cdd3d9;
+  --text:#23272b; --dim:#444a50; --muted:#5b6168; --accent:#9b2f2a; --frame:#1f2327;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif; --sans:"Barlow",system-ui,sans-serif; --mono:"Share Tech Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(70,76,82,.13) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(70,76,82,.13) 1px,transparent 1px),
+    linear-gradient(rgba(70,76,82,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(70,76,82,.06) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px;
+}
+a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line2)}
+a:hover{border-bottom-color:var(--text)}
+.sheet{max-width:1180px;margin:18px auto;border:2px solid var(--line);padding:10px;position:relative}
+.inner{border:1px solid var(--line2);padding:0 34px}
+
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;height:54px;border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:13px;letter-spacing:.06em}
+nav .brand{border:0;font-size:14px}
+nav .links{display:flex;gap:24px}
+nav .links a{border:0;color:var(--dim)}
+nav .links a:hover{color:var(--text)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 330px;gap:44px;padding:44px 0 40px;border-bottom:1px solid var(--line2)}
+.dwg{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;color:var(--muted);margin:0 0 12px}
+h1{font-family:var(--cond);font-weight:700;font-size:68px;line-height:.95;letter-spacing:.02em;text-transform:uppercase;margin:0 0 8px}
+.role{font-family:var(--cond);font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+.hook{font-size:19px;margin:0 0 12px;max-width:58ch}
+.bio{margin:0 0 22px;color:var(--dim);max-width:64ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--line);color:var(--text)}
+.btn:hover{background:rgba(43,47,51,.07);border-color:var(--line)}
+.btn.primary{background:var(--line);color:var(--paper)}
+.btn.primary:hover{background:#000;color:#fff}
+
+.plate{border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:14px;position:relative}
+.avatar{height:150px;border:1px dashed var(--line2);display:grid;place-items:center;position:relative;
+  background:
+   linear-gradient(var(--line3),var(--line3)) center/1px 100% no-repeat,
+   linear-gradient(var(--line3),var(--line3)) center/100% 1px no-repeat}
+.avatar b{font-family:var(--cond);font-size:58px;font-weight:600;letter-spacing:.06em;background:var(--paper);padding:0 12px;line-height:1.1}
+.avatar .dim-x{position:absolute;left:8px;right:8px;bottom:6px;border-top:1px solid var(--line2)}
+.avatar .dim-x::before,.avatar .dim-x::after{content:"";position:absolute;top:-4px;width:1px;height:8px;background:var(--line2)}
+.avatar .dim-x::before{left:0}.avatar .dim-x::after{right:0}
+table.tb{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
+table.tb th,table.tb td{border:1px solid var(--line2);padding:5px 8px;text-align:left;font-weight:400;vertical-align:top}
+table.tb th{color:var(--muted);width:86px;letter-spacing:.06em}
+
+/* sections */
+section{padding:36px 0 40px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:22px}
+.sec-head h2{font-family:var(--cond);font-weight:600;font-size:34px;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.sec-head .no{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.sec-head::after{content:"";flex:1;border-top:1px dashed var(--line2)}
+
+.frame{border:1px solid var(--line);position:relative;display:flex;flex-direction:column;background:rgba(255,255,255,.55)}
+.frame::before,.frame::after,.mk::before,.mk::after{content:"";position:absolute;width:9px;height:9px;border-color:var(--line);border-style:solid;pointer-events:none}
+.frame::before{top:-5px;left:-5px;border-width:1px 0 0 1px}
+.frame::after{top:-5px;right:-5px;border-width:1px 1px 0 0}
+.mk::before{bottom:-5px;left:-5px;border-width:0 0 1px 1px}
+.mk::after{bottom:-5px;right:-5px;border-width:0 1px 1px 0}
+.mk{position:absolute;inset:0;pointer-events:none}
+.pn{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--dim);padding:6px 12px;border-bottom:1px solid var(--line2)}
+.pn .st{color:var(--accent)}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line2);background:var(--paper2)}
+.media.has-photo{padding:8px;background:var(--paper)}
+.media.has-photo img{border:1px solid var(--frame);box-shadow:0 0 0 3px var(--paper),0 0 0 4px #b9b8b2}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.body h3{font-family:var(--cond);font-weight:600;font-size:26px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 2px;line-height:1.1}
+.sub{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0 0 10px;letter-spacing:.03em}
+.desc{margin:0 0 12px;font-size:15px;color:#2f3439}
+.credit{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.readmore{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:auto;align-self:flex-start}
+
+.featured{display:grid;grid-template-columns:1.4fr 1fr;margin-bottom:30px}
+.featured .media{border-bottom:0;border-right:1px solid var(--line2);aspect-ratio:auto}
+.featured .body h3{font-size:34px}
+table.bom{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;margin:0 0 14px}
+table.bom td{border-top:1px solid var(--line3);padding:5px 0;vertical-align:top}
+table.bom td.k{color:var(--muted);width:90px;letter-spacing:.06em}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;color:var(--dim)}
+.placeholder svg{width:64px;height:64px;stroke:var(--line);fill:none;stroke-width:1.1;stroke-dasharray:3 2}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.sk{border:1px solid var(--line2)}
+.sk h3{margin:0;font-family:var(--mono);font-weight:400;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-bottom:1px solid var(--line2);color:var(--accent)}
+.sk ol{list-style:none;margin:0;padding:0;counter-reset:i}
+.sk li{counter-increment:i;display:grid;grid-template-columns:42px 1fr;border-bottom:1px solid var(--line3);font-size:15px}
+.sk li:last-child{border-bottom:0}
+.sk li::before{content:counter(i,decimal-leading-zero);font-family:var(--mono);font-size:12.5px;color:var(--muted);border-right:1px solid var(--line3);padding:7px 0;text-align:center}
+.sk li span{padding:6px 12px}
+
+/* title block footer */
+.titleblock{margin:6px 0 0;border-top:2px solid var(--line);display:grid;grid-template-columns:1.4fr 1.6fr 1fr;font-family:var(--mono);font-size:12.5px}
+.titleblock > div{padding:10px 14px;border-right:1px solid var(--line2)}
+.titleblock > div:last-child{border-right:0}
+.titleblock .lbl{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--muted);margin-bottom:2px}
+.titleblock a{border-bottom-color:var(--line3)}
+.credit-line{font-size:12px;color:var(--muted);padding:10px 0 16px;margin:0}
+.credit-line a{color:var(--dim)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .featured{grid-template-columns:1fr}
+  .featured .media{border-right:0;border-bottom:1px solid var(--line2);aspect-ratio:16/10}
+  .grid,.skills{grid-template-columns:1fr 1fr}
+  .titleblock{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .hide-sm{display:none}
+  nav .brand{font-size:12px}
+  .sheet{margin:8px;padding:6px}
+  .inner{padding:0 16px}
+  h1{font-size:50px}
+  nav .links{gap:12px;font-size:12px}
+  .grid,.skills{grid-template-columns:1fr}
+  .titleblock{grid-template-columns:1fr}
+  .titleblock > div{border-right:0;border-bottom:1px solid var(--line2)}
+}
+
+/* project page */
+nav .brand{color:var(--text)}
+.crumb{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:var(--muted);margin:0 0 14px}
+.crumb a{border:0;color:var(--dim)}
+.phead{display:grid;grid-template-columns:1fr 330px;gap:44px;padding:40px 0 40px;border-bottom:1px solid var(--line2)}
+.phead h1{font-size:60px}
+.summary{font-size:19px;margin:0 0 20px;max-width:60ch}
+.stack{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 22px;padding:0}
+.stack li{font-family:var(--mono);font-size:12px;letter-spacing:.04em;border:1px solid var(--line2);padding:2px 8px;color:var(--dim);background:rgba(255,255,255,.5)}
+.btn .note{color:var(--muted);font-size:11px;letter-spacing:.04em}
+.btn.disabled{border-style:dashed;color:var(--muted);cursor:default}
+.btn.disabled:hover{background:transparent}
+.idplate .pn{border-bottom:1px solid var(--line2);padding:0 0 8px;margin-bottom:2px}
+.idplate{border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.55)}
+
+section.ps{padding:36px 0 8px}
+section.ps:last-of-type{padding-bottom:40px}
+.prose{max-width:78ch;font-size:16.5px}
+.prose p{margin:0 0 12px}
+ul.bul{list-style:none;margin:0;padding:0;max-width:86ch}
+ul.bul li{position:relative;padding:7px 0 7px 30px;border-bottom:1px solid var(--line3);font-size:16px}
+ul.bul li:last-child{border-bottom:0}
+ul.bul li::before{content:"";position:absolute;left:6px;top:15px;width:9px;height:9px;border:1px solid var(--line);transform:rotate(45deg)}
+ul.bul li b{font-weight:600}
+ol.num{list-style:none;margin:0;padding:0;counter-reset:n;max-width:86ch}
+ol.num li{counter-increment:n;display:grid;grid-template-columns:46px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line3)}
+ol.num li:last-child{border-bottom:0}
+ol.num li::before{content:counter(n,decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:3px}
+ol.num li b{display:block;font-weight:600}
+
+/* video */
+.video{border:1px solid var(--line);position:relative;background:rgba(255,255,255,.55)}
+.video .pn{border-bottom:1px solid var(--line2)}
+.video .stage{position:relative;aspect-ratio:16/9;margin:10px;border:1px solid var(--frame);overflow:hidden;background:#111}
+.video .stage img{width:100%;height:100%;object-fit:cover;display:block;opacity:.55;filter:grayscale(.35)}
+.video .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:16px}
+.video .play{width:84px;height:84px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35)}
+.video .play svg{width:34px;height:34px;fill:#fff;margin-left:5px}
+.video .label{font-family:var(--cond);font-weight:600;font-size:34px;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.video .sub2{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:#e6e6e6}
+
+/* diagram */
+.diagram{border:1px solid var(--line);background:rgba(255,255,255,.6);position:relative}
+.diagram .pn{border-bottom:1px solid var(--line2)}
+.diagram .canvas{padding:10px}
+.diagram svg{display:block;width:100%;height:auto}
+.diagram .hint{display:none;font-family:var(--mono);font-size:12px;color:var(--muted);padding:0 12px 10px;letter-spacing:.06em}
+.walk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:18px}
+.walk div{border-top:1px solid var(--line2);padding-top:8px;font-size:14.5px;color:var(--dim)}
+.walk b{display:block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.1em;color:var(--accent);margin-bottom:3px}
+
+/* spec */
+table.spec{width:100%;border-collapse:collapse;font-size:15px;background:rgba(255,255,255,.55);border:1px solid var(--line)}
+table.spec th,table.spec td{text-align:left;vertical-align:top;padding:9px 14px;border-bottom:1px solid var(--line3);font-weight:400}
+table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:0}
+table.spec th{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:var(--muted);width:210px;border-right:1px solid var(--line3)}
+table.spec td{font-family:var(--sans)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.gallery figure{margin:0}
+.shot{border:1px solid var(--line);position:relative;background:rgba(255,255,255,.55)}
+.shot .pic{padding:8px;aspect-ratio:16/10;position:relative;background:var(--paper);overflow:hidden}
+.shot .pic img{max-width:100%;max-height:100%;display:block;border:1px solid var(--frame);box-shadow:0 0 0 3px var(--paper),0 0 0 4px #b9b8b2}
+.gallery figcaption{font-size:14px;color:var(--dim);padding:8px 2px 0;display:grid;grid-template-columns:64px 1fr;gap:8px}
+.gallery figcaption b{font-family:var(--mono);font-weight:400;font-size:12.5px;color:var(--muted);letter-spacing:.06em;padding-top:2px}
+
+.backrow{padding:30px 0 36px}
+.disclaimer{font-size:12.5px;color:var(--muted);margin:0 0 18px;max-width:90ch}
+
+@media (max-width:900px){
+  .phead{grid-template-columns:1fr;gap:26px}
+  .walk{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .gallery{grid-template-columns:1fr}
+  .diagram .canvas{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .diagram svg{width:900px;max-width:none}
+  .diagram .hint{display:block}
+}
+@media (max-width:600px){
+  .phead h1{font-size:44px}
+  table.spec th{width:110px;padding:8px 10px}
+  table.spec td{padding:8px 10px}
+  .video .label{font-size:24px}
+  .video .play{width:62px;height:62px}
+}
+
+.canvas-m{display:none}
+.idplate{align-self:start}
+.shot .pic img{position:absolute;inset:8px;margin:auto;width:auto;height:auto;max-width:calc(100% - 16px);max-height:calc(100% - 16px);object-fit:contain}
+@media (max-width:700px){
+  /* mobile: keep the full signal-flow SVG visible inside a horizontal scroll wrapper */
+  .diagram .canvas{display:block;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;max-width:100%}
+  .diagram .canvas svg{display:block;width:900px;min-width:860px;max-width:none;height:auto}
+  .diagram .hint{display:block}
+}
+
+/* ===== MLPS v2 additions ===== */
+html{scroll-behavior:smooth}
+section.ps{scroll-margin-top:12px}
+.phead h1{font-size:54px}
+.summary{max-width:62ch}
+a.btn:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.back{border-color:var(--line2);color:var(--dim)}
+.idplate table.tb th{width:104px}
+.idplate table.tb td a{border-bottom-color:var(--line3);word-break:break-all}
+
+/* video */
+.video .stage{background:#0d0f11}
+.video .stage video{width:100%;height:100%;display:block;object-fit:contain;background:#0d0f11}
+.chapters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
+.chip{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border:1px solid var(--line2);background:rgba(255,255,255,.55);color:var(--dim);cursor:pointer;position:relative}
+.chip .tc{color:var(--accent);margin-right:7px}
+.chip:hover{border-color:var(--line);color:var(--text)}
+.chip[aria-current="true"]{background:var(--line);border-color:var(--line);color:var(--paper)}
+.chip[aria-current="true"] .tc{color:#f0b3ae}
+.demonote{display:grid;grid-template-columns:auto 1fr;gap:14px;border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:0;color:var(--dim);font-size:15.5px;max-width:96ch}
+.demonote b{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.1em;color:var(--accent);padding-top:3px;white-space:nowrap}
+
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line)}
+.tab{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border:1px solid var(--line2);border-bottom:0;background:rgba(255,255,255,.4);color:var(--dim);cursor:pointer;margin:0 6px 0 0;position:relative;top:1px}
+.tab:hover{color:var(--text);border-color:var(--line)}
+.tab[aria-selected="true"]{background:var(--line);border-color:var(--line);color:var(--paper)}
+.tabpanel{border:1px solid var(--line);border-top:0;padding:22px;background:rgba(255,255,255,.55)}
+.tabpanel[hidden]{display:none}
+.track{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.track h3{font-family:var(--cond);font-weight:600;font-size:28px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 4px;line-height:1.1}
+.track .sub{margin-bottom:12px}
+ol.scn{list-style:none;margin:0 0 16px;padding:0;counter-reset:s}
+ol.scn li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--line3);font-size:15.5px}
+ol.scn li:last-child{border-bottom:0}
+ol.scn li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:12.5px;color:var(--accent);padding-top:3px}
+ol.scn li b{font-weight:600}
+.flowline{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.flowline li{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line2);padding:3px 8px;color:var(--dim);background:var(--paper)}
+.flowline li:not(:last-child)::after{content:" >";color:var(--accent)}
+.shots2{display:flex;flex-direction:column;gap:18px}
+.shots2 figure,.gfig figure{margin:0}
+.picbtn{display:block;width:100%;padding:8px;border:0;background:var(--paper);cursor:zoom-in;position:relative}
+.picbtn img{display:block;width:100%;height:auto;border:1px solid var(--frame);box-shadow:0 0 0 3px var(--paper),0 0 0 4px #b9b8b2}
+.cap{font-size:14px;color:var(--dim);padding:8px 2px 0;display:grid;grid-template-columns:64px 1fr;gap:8px}
+.cap b{font-family:var(--mono);font-weight:400;font-size:12.5px;color:var(--muted);letter-spacing:.06em;padding-top:2px}
+.shot{border:1px solid var(--line);position:relative;background:rgba(255,255,255,.55)}
+.callout{margin:18px 0 0;border:1px dashed var(--line2);padding:10px 14px;font-size:15px;color:var(--dim);background:var(--paper)}
+.callout b{color:var(--text)}
+
+/* gallery */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filters .chip{padding:6px 13px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.gitem{margin:0}
+.gitem[hidden]{display:none}
+.gitem .shot .picbtn{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+.gitem .shot .picbtn img{width:100%;height:100%;object-fit:contain}
+.gitem figcaption .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;display:block;margin-top:3px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(20,22,25,.86);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
+.lb[hidden]{display:none}
+.lb .box{background:var(--paper);border:2px solid var(--line);padding:8px;max-width:min(1500px,96vw);width:100%;position:relative;
+  background-image:linear-gradient(rgba(70,76,82,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(70,76,82,.08) 1px,transparent 1px);background-size:20px 20px}
+.lb .in{border:1px solid var(--line2);padding:10px 14px 12px}
+.lb .pn{padding:4px 0 8px}
+.lb .imgwrap{border:1px solid var(--frame);background:#0d0f11;display:flex;align-items:center;justify-content:center}
+.lb img{display:block;max-width:100%;max-height:74vh;width:auto;height:auto}
+.lb .cap{grid-template-columns:70px 1fr;font-size:15px}
+.lb .ctrls{display:flex;gap:8px;align-items:center}
+.lb .ctrls button{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border:1px solid var(--line);background:var(--paper);color:var(--text);cursor:pointer}
+.lb .ctrls button:hover{background:var(--line);color:var(--paper)}
+
+/* register explorer */
+.regwrap{margin-top:22px}
+.reghead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.reghead h3{font-family:var(--cond);font-weight:600;font-size:26px;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.reghead a{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+.regmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.regmeta li{font-family:var(--mono);font-size:12px;letter-spacing:.04em;border:1px solid var(--line2);padding:2px 8px;color:var(--dim);background:rgba(255,255,255,.5)}
+.regcols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:22px;align-items:start}
+.regcols > *{min-width:0}
+.tblscroll{max-width:100%}
+.regtables h4{font-family:var(--mono);font-weight:400;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:16px 0 6px}
+.regtables h4:first-child{margin-top:0}
+.tblscroll{overflow-x:auto}
+table.reg{width:100%;border-collapse:collapse;font-size:13.5px;border:1px solid var(--line2);background:rgba(255,255,255,.6)}
+table.reg th,table.reg td{text-align:left;vertical-align:top;padding:5px 8px;border-bottom:1px solid var(--line3);font-weight:400}
+table.reg thead th{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--line2);background:var(--paper2)}
+table.reg td.m,table.reg td.ref{font-family:var(--mono);white-space:nowrap}
+table.reg td.nm{font-family:var(--mono);white-space:nowrap;color:var(--text)}
+table.reg td.mean{color:var(--dim);font-size:13px}
+.udt{border:1px solid var(--line);background:var(--paper)}
+.udt .pn{border-bottom:1px solid var(--line2)}
+.udt ul{list-style:none;margin:0;padding:6px 12px 10px}
+.udt li{padding:6px 0;border-bottom:1px solid var(--line3);font-size:14px}
+.udt li:last-child{border-bottom:0}
+.udt li b{display:block;font-family:var(--mono);font-weight:400;font-size:13px;color:var(--text)}
+.udt li span{color:var(--dim);font-size:13px}
+.regnote{font-size:13px;color:var(--muted);margin:10px 0 0}
+
+/* notes */
+.notes{border:1px solid var(--line);background:rgba(255,255,255,.55);position:relative}
+.notes .pn{border-bottom:1px solid var(--line2)}
+.notes ol{list-style:none;margin:0;padding:8px 18px 12px;counter-reset:nt}
+.notes li{counter-increment:nt;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line3);font-size:15.5px}
+.notes li:last-child{border-bottom:0}
+.notes li::before{content:counter(nt) ".";font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:3px}
+.notes li b{font-weight:600}
+.access{border:1px solid var(--line);padding:18px 20px;background:rgba(255,255,255,.55);margin:36px 0 0;position:relative}
+.access p{margin:0 0 12px;max-width:90ch}
+.access .btns{margin-top:4px}
+
+@media (max-width:1000px){
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .regcols{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .track{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .gal{grid-template-columns:1fr}
+  .diagram .canvas svg{width:1000px;max-width:none}
+  .diagram .hint{display:block}
+}
+@media (max-width:600px){
+  nav{height:auto;min-height:54px;flex-wrap:wrap;gap:4px 12px;padding:8px 0}
+  .phead h1{font-size:38px}
+  .tabpanel{padding:14px}
+  .tab{font-size:12px;padding:8px 10px}
+  .lb{padding:8px}
+  .demonote{grid-template-columns:1fr}
+}
+
+/* ===== theme system: Light Drafting Paper (default) / Classic Navy Blueprint ===== */
+:root{
+  --steel:#1f4e79; --on-steel:#ffffff; --surface:rgba(255,255,255,.55); --surface-2:rgba(255,255,255,.5); --surface-3:rgba(255,255,255,.4);
+  --grid-a:rgba(70,76,82,.13); --grid-b:rgba(70,76,82,.06); --grid-lb:rgba(70,76,82,.08); --photo-edge:#b9b8b2; --desc:#2f3439;
+  --hover:rgba(31,78,121,.08); --tc-on:#d6e8fb;
+}
+html[data-theme="blueprint"]{
+  --paper:#0e243d; --paper2:#0b1e33; --line:#cfe6fb; --line2:#5f89b3; --line3:#2c4f73;
+  --text:#e6f2ff; --dim:#c3d9ee; --muted:#9dbcdb; --accent:#ff9a90; --frame:#7fa8cc;
+  --steel:#7dd3fc; --on-steel:#0e243d; --surface:rgba(125,211,252,.055); --surface-2:rgba(125,211,252,.05); --surface-3:rgba(125,211,252,.035);
+  --grid-a:rgba(125,211,252,.15); --grid-b:rgba(125,211,252,.065); --grid-lb:rgba(125,211,252,.08); --photo-edge:#4f7ba3; --desc:#d3e6f7;
+  --hover:rgba(125,211,252,.13); --tc-on:#0b3357;
+  color-scheme:dark;
+}
+body{background-image:
+  linear-gradient(var(--grid-a) 1px,transparent 1px),
+  linear-gradient(90deg,var(--grid-a) 1px,transparent 1px),
+  linear-gradient(var(--grid-b) 1px,transparent 1px),
+  linear-gradient(90deg,var(--grid-b) 1px,transparent 1px)}
+.frame,.idplate,.video,.tabpanel,.shot,.notes,.access,table.spec{background-color:var(--surface)}
+.diagram,table.reg{background-color:var(--surface)}
+.stack li,.regmeta li{background-color:var(--surface-2)}
+.chip,.tab{background-color:var(--surface-3)}
+.desc{color:var(--desc)}
+.media.has-photo img,.shot .pic img,.picbtn img{box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--photo-edge)}
+
+/* steel blue = interactive controls, tabs, active states, links */
+a{color:var(--steel);border-bottom-color:var(--line2)}
+a:hover{border-bottom-color:var(--steel)}
+nav .brand{color:var(--text)}
+nav .links a{color:var(--steel)}
+nav .links a:hover{color:var(--text)}
+.btn{border-color:var(--steel);color:var(--steel)}
+.btn:hover{background:var(--hover);border-color:var(--steel);color:var(--steel)}
+.btn.primary{background:var(--steel);border-color:var(--steel);color:var(--on-steel)}
+.btn.primary:hover{background:var(--steel);border-color:var(--steel);color:var(--on-steel);filter:brightness(1.12)}
+.readmore{color:var(--steel)}
+.tab:hover,.chip:hover{border-color:var(--steel);color:var(--steel)}
+.tab[aria-selected="true"],.chip[aria-current="true"]{background-color:var(--steel);border-color:var(--steel);color:var(--on-steel)}
+.chip[aria-current="true"] .tc{color:var(--tc-on)}
+.lb .ctrls button{border-color:var(--steel);color:var(--steel)}
+.lb .ctrls button:hover{background:var(--steel);color:var(--on-steel)}
+.lb .box{background-image:linear-gradient(var(--grid-lb) 1px,transparent 1px),linear-gradient(90deg,var(--grid-lb) 1px,transparent 1px)}
+:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+
+/* theme toggle */
+nav .links{align-items:center}
+.theme-toggle{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--steel);background:transparent;color:var(--steel);padding:3px 4px;cursor:pointer;display:inline-flex;gap:2px;align-items:center;line-height:1.3}
+.theme-toggle span{padding:1px 6px}
+.theme-toggle .sep{padding:0;opacity:.7}
+.theme-toggle .on{background:var(--steel);color:var(--on-steel)}
+.theme-toggle:hover{background:var(--hover)}
+
+/* blueprint overrides for the inline SVG signal-flow drawing */
+html[data-theme="blueprint"] .diagram svg .ln,
+html[data-theme="blueprint"] .diagram svg .host,
+html[data-theme="blueprint"] .diagram svg .flow,
+html[data-theme="blueprint"] .diagram svg .flow2{stroke:#cfe6fb}
+html[data-theme="blueprint"] .diagram svg .box{fill:#12304f;stroke:#cfe6fb}
+html[data-theme="blueprint"] .diagram svg .opt{fill:#12304f;stroke:#7fa8cc}
+html[data-theme="blueprint"] .diagram svg .thin{stroke:#7fa8cc}
+html[data-theme="blueprint"] .diagram svg .t,
+html[data-theme="blueprint"] .diagram svg .h{fill:#e6f2ff}
+html[data-theme="blueprint"] .diagram svg .s{fill:#a9c8e4}
+html[data-theme="blueprint"] .diagram svg .r{fill:#ff9a90}
+html[data-theme="blueprint"] .diagram svg .lbl{fill:#0e243d}
+html[data-theme="blueprint"] .diagram svg marker path{fill:#cfe6fb}
+
+@media (max-width:600px){
+  nav{height:auto;min-height:54px;flex-wrap:wrap;gap:4px 12px;padding:8px 0}
+  nav .links{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+}
+
+/* ===== 02 deployment topologies ===== */
+.archintro{max-width:92ch;margin:-6px 0 18px;font-size:16px}
+.archintro code,.topocard code,.topointro code{font-family:var(--mono);font-size:.92em;color:var(--text)}
+.topointro{margin:-6px 0 16px}
+.topo{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.topocard{background-color:var(--surface)}
+.topocard .pn{border-bottom:1px solid var(--line2)}
+.topocard .pn .tn{color:var(--steel);letter-spacing:.1em}
+.topocard .tb2{padding:16px 18px 18px}
+.topocard h3{font-family:var(--cond);font-weight:600;font-size:25px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px;line-height:1.1}
+.topocard p{margin:0;font-size:15.5px;color:var(--desc)}
+@media (max-width:900px){.topo{grid-template-columns:1fr;gap:18px}}
+</style>
+</head>
+<body>
+<div class="sheet"><div class="inner">
+<nav>
+  <a class="brand" href="../../index.html">RAFAEL CRUZ<span class="hide-sm"> / ENGINEERING PORTFOLIO</span></a>
+  <div class="links"><a href="../../index.html#projects">PROJECTS</a><a href="../../index.html#skills">SKILLS</a><a href="https://github.com/rafaeluzzi">GITHUB</a><a href="https://www.linkedin.com/in/rafaelcz222/">LINKEDIN</a><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Drawing theme: switch between Light Drafting Paper and Classic Navy Blueprint" title="Switch between Light Drafting Paper and Classic Navy Blueprint"><span data-tm="blueprint">Blueprint</span><span class="sep">/</span><span data-tm="paper">Paper</span></button>
+</div>
+</nav>
+
+<!-- Header -->
+<header class="phead">
+  <div>
+    <p class="crumb"><a href="../../index.html#projects">PROJECTS</a> / P-01 / MULTI-LOOP PROCESS SIMULATOR</p>
+    <p class="dwg">DWG NO. RC-101 &middot; PROJECT SHEET &middot; 3D DIGITAL TWIN &middot; SCADA TRAINING PLATFORM</p>
+    <h1>Multi-Loop Process Simulator: 3D Digital Twin &amp; SCADA Trainer</h1>
+    <p class="role">Standalone 3D process twin &middot; Optional SCADA over Modbus TCP</p>
+    <p class="summary">A 3D 4-station industrial process digital twin with fault &amp; commissioning training tracks. Runs standalone or over Modbus TCP with Ignition 8.1 Perspective, VTScada, and any SCADA/HMI. Built for industrial onboarding and engineering lab training: safe, repeatable fault injection, scored troubleshooting, and instant reset without risking physical hardware.</p>
+    <ul class="stack"><li>Three.js 3D</li><li>Node.js</li><li>Modbus TCP</li><li>Ignition 8.1 Perspective</li><li>ISA-101 HMI</li><li>ISA-18.2 Alarms</li><li>PID Control</li><li>Single-PC or LAN</li><li>Training Mode</li></ul>
+    <div class="btns">
+      <a class="btn primary" href="#demo" id="watch-demo">&#9654; Watch Demo</a>
+      <a class="btn" href="https://github.com/rafaeluzzi/scada-process-simulator">Showcase Repo</a>
+      <a class="btn" href="https://www.linkedin.com/in/rafaelcz222/">Request Access (LinkedIn)</a>
+      <a class="btn back" href="../../index.html#projects">&larr; Back to projects</a>
+    </div>
+  </div>
+  <aside class="idplate frame" style="display:flex"><span class="mk"></span>
+    <div class="pn"><span>P/N RC-101</span><span class="st">BUILT &middot; 2026</span></div>
+    <table class="tb">
+      <tr><th>TYPE</th><td>3D DIGITAL TWIN / SCADA TRAINER</td></tr>
+      <tr><th>STATIONS</th><td>FILTRATION, MIXING, REACTOR, BOTTLING</td></tr>
+      <tr><th>PROTOCOL</th><td>MODBUS TCP (4 INDEPENDENT UNIT IDS)</td></tr>
+      <tr><th>DEPLOYMENT</th><td>SINGLE-PC, TWO-PC LAN, OR OPTIONAL PI 5</td></tr>
+      <tr><th>SCADA</th><td>IGNITION 8.1 PERSPECTIVE (OPTIONAL) &middot; VENDOR-NEUTRAL MODBUS TCP</td></tr>
+      <tr><th>REPO</th><td><a href="https://github.com/rafaeluzzi/scada-process-simulator">github.com/rafaeluzzi/scada-process-simulator</a></td></tr>
+    </table>
+  </aside>
+</header>
+
+<!-- 01 Demo video -->
+<section class="ps" id="demo">
+  <div class="sec-head"><h2>Demo video</h2><span class="no">01</span></div>
+  <div class="video frame"><span class="mk"></span>
+    <div class="pn"><span>VIDEO &middot; 1080P &middot; 1:51</span><span class="st">3D LINE &middot; PI 5 + IGNITION &middot; TRAINING TRACKS &middot; MODBUS TCP</span></div>
+    <div class="stage">
+      <video id="demo-video" controls preload="metadata" playsinline poster="media/demo-poster.png" aria-label="Multi-Loop Process Simulator demo video">
+        <source src="media/mlps-demo-1080p.mp4" type="video/mp4">
+        Your browser does not support the video tag. <a href="media/mlps-demo-1080p.mp4">Download the demo video</a>.
+      </video>
+    </div>
+  </div>
+  <div class="chapters" id="chapters" aria-label="Demo video chapters">
+    <button class="chip" data-t="0"><span class="tc">0:00</span>3D Line</button>
+    <button class="chip" data-t="11"><span class="tc">0:11</span>Raspberry Pi 5 + Ignition</button>
+    <button class="chip" data-t="19"><span class="tc">0:19</span>ISA-101 Control Room</button>
+    <button class="chip" data-t="45"><span class="tc">0:45</span>Faceplates &amp; PID</button>
+    <button class="chip" data-t="55"><span class="tc">0:55</span>Training Tracks &amp; Alarms</button>
+    <button class="chip" data-t="80"><span class="tc">1:20</span>Modbus &amp; SCADA</button>
+    <button class="chip" data-t="92"><span class="tc">1:32</span>3D Captures</button>
+  </div>
+  <p class="demonote"><b>PI 5 + IGNITION</b><span>9 custom Ignition UDTs, 307 bound tags, Power Chart historian trends, and 4 independent Modbus TCP unit IDs running live across a Raspberry Pi 5 plant server and workstation. Jump to <button class="chip" data-t="11" style="padding:2px 8px"><span class="tc">0:11</span>Raspberry Pi 5 + Ignition</button></span></p>
+</section>
+
+<!-- 02 Deployment topologies -->
+<section class="ps" id="deployment">
+  <div class="sec-head"><h2>Deployment topologies</h2><span class="no">02</span></div>
+  <p class="desc topointro">The same MLPS software, three ways to run it. No extra hardware is required.</p>
+  <div class="topo">
+    <article class="topocard frame"><span class="mk"></span>
+      <div class="pn"><span class="tn">01 / SINGLE-PC</span><span class="st">LOCALHOST</span></div>
+      <div class="tb2"><h3>Single-PC Standalone</h3><p>Simulator, browser HMIs, and optional SCADA all on one laptop or lab workstation over <code>localhost</code>. Zero extra hardware required.</p></div>
+    </article>
+    <article class="topocard frame"><span class="mk"></span>
+      <div class="pn"><span class="tn">02 / TWO-PC LAN</span><span class="st">ETHERNET</span></div>
+      <div class="tb2"><h3>Two-PC LAN Split</h3><p>Plant server on PC 1, Ignition, VTScada, or any Modbus TCP client on PC 2 over Ethernet. Mirrors a real plant and control-room boundary.</p></div>
+    </article>
+    <article class="topocard frame"><span class="mk"></span>
+      <div class="pn"><span class="tn">03 / OPTIONAL PI 5</span><span class="st">ETHERNET</span></div>
+      <div class="tb2"><h3>Optional Raspberry Pi 5 Appliance</h3><p>Headless dedicated plant server on a compact Raspberry Pi 5 over Ethernet (shown in the bench demo) for portable demos or dedicated lab stations.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- 03 Training tracks -->
+<section class="ps" id="tracks">
+  <div class="sec-head"><h2>Training tracks</h2><span class="no">03</span></div>
+  <div class="prose" style="margin-bottom:18px"><p>Training Mode has two scored tracks, built for industrial onboarding and engineering lab training. Faults are injected safely and repeatably, every attempt is scored and timed, and the line resets instantly, so trainees can practice abnormal situations without risking physical lab hardware.</p></div>
+  <div class="tabs" role="tablist" aria-label="Training tracks">
+    <button class="tab" role="tab" id="trk-tab-1" aria-controls="trk-panel-1" aria-selected="true">Operator Track: Fault Troubleshooting</button>
+    <button class="tab" role="tab" id="trk-tab-2" aria-controls="trk-panel-2" aria-selected="false" tabindex="-1">Integrator Track: SCADA Commissioning</button>
+  </div>
+  <div class="tabpanel" role="tabpanel" id="trk-panel-1" aria-labelledby="trk-tab-1">
+    <div class="track">
+      <div>
+        <h3>Operator Track</h3>
+        <p class="sub">FAULT TROUBLESHOOTING &middot; 5 SCORED SCENARIOS</p>
+        <ul class="flowline"><li>Scenario starts</li><li>Fault injected</li><li>Diagnose from symptoms</li><li>I found it</li><li>Quiz</li><li>Debrief</li></ul>
+        <p class="desc">The plant starts as it should, then a scenario script injects a fault. The trainee works from the SCADA or HMI and finds the problem from process symptoms and ISA-18.2 alarms alone, because the fault itself is not exposed over Modbus. Each attempt is timed, scored, and saved to the Training Mode history with its track and scenario.</p>
+        <ol class="scn">
+          <li><span><b>Filter clogging slowly.</b> Filtration F101 flow drops over a ramp while the feed pump keeps running; spot the clog from flow and fill time.</span></li>
+          <li><span><b>Feed pump runs but no flow.</b> P101 is commanded on, but no liquid moves through the filter.</span></li>
+          <li><span><b>Valve stuck closed.</b> A commanded valve never reaches its open position, and the sequence stops on a latched fault.</span></li>
+          <li><span><b>Stuck level sensor.</b> Level switches report an implausible combination, triggering the level sensor alarm.</span></li>
+          <li><span><b>Mixing flow sensor failure.</b> The Mixing flow reading stops matching what the proportioning pump is doing.</span></li>
+        </ol>
+        <p class="desc" style="margin:0">The debrief lists the Modbus tags to review, so the trainee can confirm the diagnosis against the same registers a SCADA system reads.</p>
+      </div>
+      <div class="shots2">
+        <figure><div class="shot frame"><span class="mk"></span><button class="picbtn" data-img="img/07-training-mode.png" data-cap="Training Mode: Operator fault-troubleshooting track and Integrator SCADA commissioning track, scenario selector, and scored attempt history."><img src="img/07-training-mode.png" alt="Training Mode screen with Operator and Integrator track cards, scenario selector and scored history" loading="lazy"></button></div><figcaption class="cap"><b>FIG. T1</b><span>Training Mode: choose the Operator or Integrator track, pick a scenario, and review scored attempts.</span></figcaption></figure>
+        <figure><div class="shot frame"><span class="mk"></span><button class="picbtn" data-img="img/04-training-fault-alarm.png" data-cap="ISA-18.2 alarm during a training fault: Filtration F101 low filter flow shown on the P&amp;ID, in the alarm banner and on the alarm counters."><img src="img/04-training-fault-alarm.png" alt="Control Room HMI showing an active Filtration low filter flow warning on the P&amp;ID and alarm banner" loading="lazy"></button></div><figcaption class="cap"><b>FIG. T2</b><span>ISA-18.2 alarm during a fault: F101 low filter flow on the P&amp;ID, in the alarm banner and on the alarm counters.</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="tabpanel" role="tabpanel" id="trk-panel-2" aria-labelledby="trk-tab-2" hidden>
+    <div class="track">
+      <div>
+        <h3>Integrator Track</h3>
+        <p class="sub">SCADA COMMISSIONING &middot; 6 HANDS-ON EXERCISES</p>
+        <ul class="flowline"><li>Connect SCADA client</li><li>Read tags</li><li>Write controls</li><li>Check scaling</li><li>Find planted faults</li><li>Checks pass</li></ul>
+        <p class="desc">The trainee builds and commissions a SCADA connection to the plant over standard Modbus TCP, the same way an integrator commissions a real PLC. Some exercises plant a deliberately wrong address, scale or Unit ID on the tag sheet, and the trainee has to find the mismatch from what the SCADA client shows.</p>
+        <ol class="scn">
+          <li><span><b>Connect a SCADA client.</b> Add one Modbus TCP device per station with the correct host, port and Unit ID.</span></li>
+          <li><span><b>Read live process tags.</b> Read input registers such as Filtration B101_Level (30005, Unit ID 1) and confirm they match the 3D view or HMI.</span></li>
+          <li><span><b>Write setpoint and mode controls.</b> Write holding registers such as Mode and SetPoint, and pulse the Cmd_Start and Cmd_Stop coils.</span></li>
+          <li><span><b>Verify engineering scaling.</b> Apply 1 / Scale so raw register values display in engineering units (liters, l/min, &deg;C).</span></li>
+          <li><span><b>Diagnose a planted wrong address.</b> The tag sheet points a tag at the wrong register; find it by comparing the SCADA value with the process.</span></li>
+          <li><span><b>Diagnose a planted scale or Unit ID fault.</b> A wrong scale shows values off by a fixed factor; a wrong Unit ID returns exception 11 and bad quality.</span></li>
+        </ol>
+      </div>
+      <div class="shots2">
+        <figure><div class="shot frame"><span class="mk"></span><button class="picbtn" data-img="img/09-pi5-ignition-bench.png" data-cap="Distributed Plant Server (Raspberry Pi 5 over Ethernet/Modbus TCP) running the 3D line, side by side with Ignition 8.1 Perspective on the workstation."><img src="img/09-pi5-ignition-bench.png" alt="Raspberry Pi 5 screen showing the 3D line next to a laptop running the Ignition Perspective full-line overview" loading="lazy"></button></div><figcaption class="cap"><b>FIG. T3</b><span>Live bench: the Raspberry Pi 5 plant server next to Ignition 8.1 Perspective connected over Modbus TCP.</span></figcaption></figure>
+        <figure><div class="shot frame"><span class="mk"></span><button class="picbtn" data-img="img/08-ignition-perspective-overview.png" data-cap="Ignition 8.1 Perspective Level 1 Full-Line Overview of all four stations, built from 9 reusable UDTs with ISA-18.2 alarm status."><img src="img/08-ignition-perspective-overview.png" alt="Ignition 8.1 Perspective full-line overview showing Filtration, Mixing, Reactor and Bottling" loading="lazy"></button></div><figcaption class="cap"><b>FIG. T4</b><span>Ignition 8.1 Perspective full-line overview: the kind of SCADA screen an integrator commissions against the register map.</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <p class="callout"><b>Why a digital twin for training:</b> safe, repeatable fault injection, scored troubleshooting, and instant reset, without tying up or risking physical lab hardware.</p>
+</section>
+
+<!-- 04 Gallery -->
+<section class="ps" id="screens">
+  <div class="sec-head"><h2>Station &amp; screen gallery</h2><span class="no">04</span></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter gallery">
+    <button class="chip" data-f="all" aria-pressed="true" aria-current="true">All</button>
+    <button class="chip" data-f="3d" aria-pressed="false">3D Twin</button>
+    <button class="chip" data-f="isa" aria-pressed="false">ISA-101 &amp; Alarms</button>
+    <button class="chip" data-f="ign" aria-pressed="false">Ignition SCADA</button>
+    <button class="chip" data-f="pi" aria-pressed="false">Raspberry Pi 5 Bench</button>
+  </div>
+  <div class="gal" id="gal">
+    <figure class="gitem" data-cat="3d"><div class="shot frame"><span class="mk"></span><button class="picbtn" data-img="img/01-line-3d-overview.png" data-cap="3D Full-Plant Overview: Filtration, Mixing, Reactor and Bottling in one Three.js scene, with live levels, flows and station status."><img src="img/01-line-3d-overview.png" alt="3D Full Plant view of the Filtration, Mixing, Reactor and Bottling stations" loading="lazy"></button></div><figcaption class="cap"><b>FIG. 1</b><span>3D Full-Plant Overview: all four stations in one scene, Filtration to Bottling.<span class="tag">3D Twin</span></span></figcaption></figure>
+    <figure class="gitem" data-cat="isa"><div class="shot frame"><span class="mk"></span><button class="picbtn" data-img="img/02-hmi-control-room.png" data-cap="ISA-101 Control Room HMI: line overview P&amp;ID with live levels, flows, reactor temperature, line controls and alarm summary."><img src="img/02-hmi-control-room.png" alt="Control Room HMI overview P&amp;ID of the four-station line" loading="lazy"></button></div><figcaption class="cap"><b>FIG. 2</b><span>ISA-101 Control Room HMI: the whole line on one overview P&amp;ID with trends and alarm summary.<span class="tag">ISA-101 &amp; Alarms</span></span></figcaption></figure>
+    <figure class="gitem" data-cat="isa"><div class="shot frame"><span class="mk"></span><button class="picbtn" data-img="img/03-station-faceplate.png" data-cap="Reactor station faceplate: TIC301 temperature control with AUTO/MANUAL, setpoint, Recipe A profile and trends."><img src="img/03-station-faceplate.png" alt="Reactor station HMI with the TIC301 temperature control faceplate" loading="lazy"></button></div><figcaption class="cap"><b>FIG. 3</b><span>Reactor faceplate: TIC301 PID control with AUTO/MANUAL, setpoint, recipe profile and trends.<span class="tag">ISA-101 &amp; Alarms</span></span></figcaption></figure>
+    <figure class="gitem" data-cat="isa"><div class="shot frame"><span class="mk"></span><button class="picbtn" data-img="img/04-training-fault-alarm.png" data-cap="ISA-18.2 fault alarm: Filtration F101 low filter flow shown as a warning on the P&amp;ID, in the alarm banner and on the alarm counters."><img src="img/04-training-fault-alarm.png" alt="Control Room HMI with an active Filtration low filter flow alarm" loading="lazy"></button></div><figcaption class="cap"><b>FIG. 4</b><span>ISA-18.2 fault alarm: F101 low filter flow flagged on the P&amp;ID, alarm banner and counters.<span class="tag">ISA-101 &amp; Alarms</span></span></figcaption></figure>
+    <figure class="gitem" data-cat="3d"><div class="shot frame"><span class="mk"></span><button class="picbtn" data-img="img/05-filtration-3d-live.png" data-cap="Filtration in 3D: close-up of the running Filtration station with tanks B101 and B102 and filter F101."><img src="img/05-filtration-3d-live.png" alt="3D close-up of the running Filtration station" loading="lazy"></button></div><figcaption class="cap"><b>FIG. 5</b><span>Filtration in 3D: close-up of the running station, with live flow animation.<span class="tag">3D Twin</span></span></figcaption></figure>
+    <figure class="gitem" data-cat="3d"><div class="shot frame"><span class="mk"></span><button class="picbtn" data-img="img/06-bottling-3d-live.png" data-cap="Bottling in 3D: close-up of the running Bottling station with the metering tank and conveyor."><img src="img/06-bottling-3d-live.png" alt="3D close-up of the running Bottling station" loading="lazy"></button></div><figcaption class="cap"><b>FIG. 6</b><span>Bottling in 3D: close-up of the running station, metering tank and conveyor.<span class="tag">3D Twin</span></span></figcaption></figure>
+    <figure class="gitem" data-cat="isa"><div class="shot frame"><span class="mk"></span><button class="picbtn" data-img="img/07-training-mode.png" data-cap="Training Mode: Operator and Integrator tracks, scenario selector, and scored attempt history."><img src="img/07-training-mode.png" alt="Training Mode screen with Operator and Integrator tracks" loading="lazy"></button></div><figcaption class="cap"><b>FIG. 7</b><span>Training Mode: Operator and Integrator tracks with scored attempt history.<span class="tag">ISA-101 &amp; Alarms</span></span></figcaption></figure>
+    <figure class="gitem" data-cat="ign"><div class="shot frame"><span class="mk"></span><button class="picbtn" data-img="img/08-ignition-perspective-overview.png" data-cap="Ignition 8.1 Perspective Level 1 Full-Line Overview: all four stations over Modbus TCP, built from 9 reusable UDTs and 307 resolved tags, with ISA-18.2 alarm status."><img src="img/08-ignition-perspective-overview.png" alt="Ignition 8.1 Perspective full-line overview of the four stations" loading="lazy"></button></div><figcaption class="cap"><b>FIG. 8</b><span>Ignition 8.1 Perspective Full-Line Overview: 9 UDTs, 307 resolved tags, 4 Modbus TCP unit IDs.<span class="tag">Ignition SCADA</span></span></figcaption></figure>
+    <figure class="gitem" data-cat="pi ign"><div class="shot frame"><span class="mk"></span><button class="picbtn" data-img="img/09-pi5-ignition-bench.png" data-cap="Raspberry Pi 5 bench: Distributed Plant Server (Raspberry Pi 5 over Ethernet/Modbus TCP) running the 3D line, side by side with Ignition 8.1 Perspective on the workstation."><img src="img/09-pi5-ignition-bench.png" alt="Raspberry Pi 5 screen with the 3D line beside a laptop running Ignition Perspective" loading="lazy"></button></div><figcaption class="cap"><b>FIG. 9</b><span>Raspberry Pi 5 + Ignition live bench: distributed plant server and Ignition workstation over Ethernet/Modbus TCP.<span class="tag">Raspberry Pi 5 Bench &middot; Ignition SCADA</span></span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 05 Architecture -->
+<section class="ps" id="architecture">
+  <div class="sec-head"><h2>System architecture &amp; register map</h2><span class="no">05</span></div>
+  <p class="desc archintro">MLPS is hardware-agnostic and deploys three ways: standalone on one PC over <code>localhost</code>, split across two PCs over LAN/Ethernet, or headless on an optional Raspberry Pi 5 appliance (shown in the bench demo).</p>
+  <div class="diagram frame"><span class="mk"></span>
+    <div class="pn"><span>DWG RC-101-A &middot; SIGNAL FLOW</span><span>NTS</span></div>
+    <div class="canvas">
+<svg viewBox="0 0 1180 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arch-t arch-d" font-family="'Share Tech Mono', ui-monospace, monospace">
+<title id="arch-t">Multi-Loop Process Simulator signal flow</title>
+<desc id="arch-d">Physics and PID stepping every 50 milliseconds feed the line coordinator, which feeds four Modbus TCP servers, unit IDs 1 to 4. Browser HMIs connect over WebSocket. Optional external SCADA, such as Ignition 8.1 Perspective or VTScada, connects over Modbus TCP. The plant server runs on localhost on one PC, on a LAN PC, or on an optional Raspberry Pi 5.</desc>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b2f33"/></marker>
+</defs>
+<style>
+  .ln{fill:none;stroke:#2b2f33;stroke-width:1.4}
+  .box{fill:#ffffff;stroke:#2b2f33;stroke-width:1.4}
+  .host{fill:none;stroke:#2b2f33;stroke-width:1.8;stroke-dasharray:10 4 2 4}
+  .opt{fill:#ffffff;stroke:#8a8f95;stroke-width:1.4;stroke-dasharray:6 4}
+  .thin{fill:none;stroke:#8a8f95;stroke-width:1}
+  .flow{fill:none;stroke:#2b2f33;stroke-width:1.4;marker-end:url(#arr)}
+  .flow2{fill:none;stroke:#2b2f33;stroke-width:1.4;marker-end:url(#arr);marker-start:url(#arr)}
+  .t{fill:#23272b;font-size:15px}
+  .s{fill:#5b6168;font-size:12.5px}
+  .h{fill:#23272b;font-size:15px;letter-spacing:1.5px}
+  .r{fill:#9b2f2a;font-size:13px;letter-spacing:1px}
+  .lbl{fill:#f8f9fa}
+</style>
+
+<rect class="host" x="24" y="34" width="1132" height="262"/>
+<rect class="lbl" x="44" y="24" width="800" height="20"/>
+<text class="h" x="50" y="39">MLPS PLANT SERVER (LOCALHOST, LAN PC, OR OPTIONAL RASPBERRY PI 5)</text>
+
+<rect class="box" x="48" y="96" width="196" height="120"/>
+<text class="r" x="62" y="120">01</text>
+<text class="t" x="62" y="144">Physics &amp; PID</text>
+<text class="s" x="62" y="166">50 ms engine step</text>
+<text class="s" x="62" y="184">4 station models</text>
+<text class="s" x="62" y="202">FIC201, TIC301, level</text>
+
+<path class="flow2" d="M244 156 L276 156"/>
+
+<rect class="box" x="276" y="96" width="196" height="120"/>
+<text class="r" x="290" y="120">02</text>
+<text class="t" x="290" y="144">Line Coordinator</text>
+<text class="s" x="290" y="166">Standalone / Line mode</text>
+<text class="s" x="290" y="184">busy/free handshake</text>
+<text class="s" x="290" y="202">batch hand-offs</text>
+
+<path class="flow2" d="M472 156 L504 156"/>
+
+<rect class="box" x="504" y="72" width="236" height="170"/>
+<text class="r" x="518" y="96">03</text>
+<text class="t" x="518" y="120">4x Modbus TCP Servers</text>
+<line class="thin" x1="518" y1="130" x2="726" y2="130"/>
+<text class="s" x="518" y="150">Unit 1  Filtration</text>
+<text class="s" x="518" y="170">Unit 2  Mixing</text>
+<text class="s" x="518" y="190">Unit 3  Reactor</text>
+<text class="s" x="518" y="210">Unit 4  Bottling</text>
+<text class="s" x="518" y="232">port 502 per station address</text>
+
+<path class="flow2" d="M740 156 L800 156"/>
+<rect class="lbl" x="744" y="128" width="52" height="18"/>
+<text class="s" x="747" y="142">WS</text>
+
+<rect class="box" x="800" y="72" width="332" height="170"/>
+<text class="r" x="814" y="96">04</text>
+<text class="t" x="814" y="120">Browser HMIs</text>
+<line class="thin" x1="814" y1="130" x2="1118" y2="130"/>
+<text class="s" x="814" y="150">3D Full-Plant view + station views</text>
+<text class="s" x="814" y="170">ISA-101 Control Room HMI</text>
+<text class="s" x="814" y="190">Station HMIs + faceplates</text>
+<text class="s" x="814" y="210">Training Mode (Operator / Integrator)</text>
+<text class="s" x="814" y="232">any browser on the network</text>
+
+<line class="flow2" x1="622" y1="242" x2="622" y2="330"/>
+<rect class="lbl" x="634" y="276" width="190" height="18"/>
+<text class="s" x="638" y="290">Modbus TCP, Ethernet</text>
+
+<rect class="opt" x="340" y="330" width="564" height="92"/>
+<text class="r" x="356" y="354">05  EXTERNAL SCADA (OPTIONAL)</text>
+<text class="t" x="356" y="378">Ignition 8.1 Perspective: 9 UDTs, 307 tags, Power Chart trends</text>
+<text class="s" x="356" y="402">VTScada tested for interoperability &middot; any Modbus TCP SCADA/HMI</text>
+
+<line class="thin" x1="24" y1="446" x2="1156" y2="446"/>
+<text class="s" x="24" y="463">DWG RC-101-A   SIGNAL FLOW   |   SCADA CONNECTION IS OPTIONAL: THE SIMULATOR RUNS STANDALONE   |   NTS</text>
+</svg>
+    </div>
+    <p class="hint">SWIPE SIDEWAYS TO SEE THE FULL DRAWING &rarr;</p>
+  </div>
+
+  <div class="regwrap" id="registers">
+    <div class="reghead"><h3>Register &amp; UDT explorer</h3><a href="https://github.com/rafaeluzzi/scada-process-simulator/blob/main/docs/modbus-register-map.md">Full register map on GitHub &rarr;</a></div>
+    <div class="tabs" role="tablist" aria-label="Stations">
+      <button class="tab" role="tab" id="st-tab-1" aria-controls="st-panel-1" aria-selected="true" tabindex="0">Station 1: Filtration</button>
+      <button class="tab" role="tab" id="st-tab-2" aria-controls="st-panel-2" aria-selected="false" tabindex="-1">Station 2: Mixing</button>
+      <button class="tab" role="tab" id="st-tab-3" aria-controls="st-panel-3" aria-selected="false" tabindex="-1">Station 3: Reactor</button>
+      <button class="tab" role="tab" id="st-tab-4" aria-controls="st-panel-4" aria-selected="false" tabindex="-1">Station 4: Bottling</button>
+    </div>
+<div class="tabpanel" role="tabpanel" id="st-panel-1" aria-labelledby="st-tab-1">
+<ul class="regmeta"><li>UNIT ID 1</li><li>PORT 502 ON THE PI (DEV PORT 5020)</li><li>16-BIT UNSIGNED, BIG-ENDIAN</li><li>LINE_MODE: 40021</li></ul>
+<p class="desc" style="margin-bottom:14px">Filtration pumps liquid from feed tank B101 through filter F101 into tank B102, and can backflush the filter with three flush recipes. Sequence control with flow-based alarms.</p>
+<div class="regcols"><div class="regtables">
+<h4>Input registers &middot; FC 04, READ-ONLY</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>SCALE</th><th>UNIT</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">30001</td><td class="ref">0</td><td class="nm">RAW_Pressure</td><td class="m">6553.5</td><td class="m">count</td><td class="m">Read</td><td class="mean">Blow-out air pressure (1B1) as a raw analog count: 0-65535 = 0-10 V = 0-10 bar</td></tr>
+<tr><td class="ref">30002</td><td class="ref">1</td><td class="nm">Filter_Pressure</td><td class="m">1000</td><td class="m">mbar</td><td class="m">Read</td><td class="mean">Blow-out air pressure into filter F101 (1B1), scaled: mbar = RAW_Pressure × 10000 / 65535. Non-zero only while 1M1 blows (flush recipes)</td></tr>
+<tr><td class="ref">30003</td><td class="ref">2</td><td class="nm">PropV_Out</td><td class="m">1000</td><td class="m">mV</td><td class="m">Read</td><td class="mean">Proportional-valve setpoint output, PROP_V (0-10 V = 0-2 bar)</td></tr>
+<tr><td class="ref">30004</td><td class="ref">3</td><td class="nm">Pressure_SP</td><td class="m">1000</td><td class="m">mbar</td><td class="m">Read</td><td class="mean">Blow-out pressure setpoint of the running recipe</td></tr>
+<tr><td class="ref">30005</td><td class="ref">4</td><td class="nm">B101_Level</td><td class="m">100</td><td class="m">l</td><td class="m">Read</td><td class="mean">B101 volume (simulated analog value; the station I/O has only the 1B2/1B3 level switches)</td></tr>
+<tr><td class="ref">30006</td><td class="ref">5</td><td class="nm">B102_Level</td><td class="m">100</td><td class="m">l</td><td class="m">Read</td><td class="mean">B102 volume (simulated analog value; the station I/O has only the 1B4/1B5 level switches)</td></tr>
+<tr><td class="ref">30007</td><td class="ref">6</td><td class="nm">F101_Flow</td><td class="m">100</td><td class="m">l/min</td><td class="m">Read</td><td class="mean">Forward flow through filter F101, virtual flow transmitter FT101 (digital twin only)</td></tr>
+<tr><td class="ref">30008</td><td class="ref">7</td><td class="nm">P102_Flow</td><td class="m">100</td><td class="m">l/min</td><td class="m">Read</td><td class="mean">P102 outlet flow, to the downstream station or to flush, virtual flow transmitter FT102 (digital twin only)</td></tr>
+<tr><td class="ref">30009</td><td class="ref">8</td><td class="nm">Step</td><td class="m">-</td><td class="m">code</td><td class="m">Read</td><td class="mean">0 idle, 1 position, 2 filtering, 3 flush, 4 pre-blow, 5 blow, 6 park</td></tr>
+<tr><td class="ref">30010</td><td class="ref">9</td><td class="nm">B102_Fill_Time</td><td class="m">10</td><td class="m">s</td><td class="m">Read</td><td class="mean">Last B102 rise time, from P101 starting to filter with 1B5 off until 1B5 turns on. About 16 s with a clean filter, about 36 s at 80 % clog</td></tr>
+<tr><td class="ref">30011</td><td class="ref">10</td><td class="nm">Heartbeat</td><td class="m">-</td><td class="m">s</td><td class="m">Read</td><td class="mean">Service uptime in wall-clock seconds, mod 65536; still counts while the simulation is paused</td></tr>
+</tbody></table></div>
+<h4>Holding registers &middot; FC 03 READ; FC 06 / 16 WRITE</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>SCALE</th><th>UNIT</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">40001</td><td class="ref">0</td><td class="nm">Mode</td><td class="m">-</td><td class="m">code</td><td class="m">Read/Write</td><td class="mean">0 Manual, 1 AUTO filter, 2 AUTO filter + downstream, 3 AUTO flush. Writing stops a running sequence</td></tr>
+<tr><td class="ref">40002</td><td class="ref">1</td><td class="nm">Recipe</td><td class="m">-</td><td class="m">code</td><td class="m">Read/Write</td><td class="mean">Flush recipe: 1 = A (600 mbar, 30 s), 2 = B (800 mbar, 50 s), 3 = C (1000 mbar, 90 s)</td></tr>
+<tr><td class="ref">40003</td><td class="ref">2</td><td class="nm">Filter_Alarm_SP</td><td class="m">100</td><td class="m">l/min</td><td class="m">Read/Write</td><td class="mean">Filter alarm flow limit, 0.01-6.00 l/min (3.00 is reached at about 71 % clog)</td></tr>
+<tr><td class="ref">40004</td><td class="ref">3</td><td class="nm">Alarm_Delay_s</td><td class="m">1</td><td class="m">s</td><td class="m">Read/Write</td><td class="mean">Time a condition must hold before Filter_Alarm / LowFlow_Alarm, 1-600</td></tr>
+</tbody></table></div>
+<h4>Coils &middot; FC 01 READ; FC 05 / 15 WRITE</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">00001</td><td class="ref">0</td><td class="nm">Cmd_Start</td><td class="m">Write (pulse)</td><td class="mean">Start the selected AUTO mode (refused in Manual or when B101 is low / B102 full)</td></tr>
+<tr><td class="ref">00002</td><td class="ref">1</td><td class="nm">Cmd_Stop</td><td class="m">Write (pulse)</td><td class="mean">Stop: all outputs off</td></tr>
+<tr><td class="ref">00003</td><td class="ref">2</td><td class="nm">Cmd_Fault_Reset</td><td class="m">Write (pulse)</td><td class="mean">Clear latched Seq_Fault and Filter_Alarm (they come back if the cause is still there). Does not clean the filter: run a flush recipe</td></tr>
+</tbody></table></div>
+<h4>Discrete inputs &middot; FC 02, READ-ONLY</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">10001</td><td class="ref">0</td><td class="nm">1B1</td><td class="m">Read</td><td class="mean">Blow-out air pressure OK (1B1 switching output)</td></tr>
+<tr><td class="ref">10002</td><td class="ref">1</td><td class="nm">1B2</td><td class="m">Read</td><td class="mean">B101 level high</td></tr>
+<tr><td class="ref">10003</td><td class="ref">2</td><td class="nm">1B3</td><td class="m">Read</td><td class="mean">B101 level low</td></tr>
+<tr><td class="ref">10004</td><td class="ref">3</td><td class="nm">1B4</td><td class="m">Read</td><td class="mean">B102 level high</td></tr>
+<tr><td class="ref">10005</td><td class="ref">4</td><td class="nm">1B5</td><td class="m">Read</td><td class="mean">B102 level low</td></tr>
+<tr><td class="ref">10006</td><td class="ref">5</td><td class="nm">1B6</td><td class="m">Read</td><td class="mean">V103 open AND V102 down (limit switches 1B6 + 1B7 in series)</td></tr>
+<tr><td class="ref">10007</td><td class="ref">6</td><td class="nm">1B7</td><td class="m">Read</td><td class="mean">V103 closed AND V102 up (limit switches 1B8 + 1B9 in series)</td></tr>
+<tr><td class="ref">10008</td><td class="ref">7</td><td class="nm">2PA_FREE</td><td class="m">Read</td><td class="mean">Downstream station free</td></tr>
+<tr><td class="ref">10009</td><td class="ref">8</td><td class="nm">1M1</td><td class="m">Read</td><td class="mean">Blow-out air valve 1V1 on</td></tr>
+<tr><td class="ref">10010</td><td class="ref">9</td><td class="nm">1M2</td><td class="m">Read</td><td class="mean">Pump P101 on (B101 &rarr; filter)</td></tr>
+<tr><td class="ref">10011</td><td class="ref">10</td><td class="nm">1M3</td><td class="m">Read</td><td class="mean">Pump P102 on (B102 &rarr; downstream / flush)</td></tr>
+<tr><td class="ref">10012</td><td class="ref">11</td><td class="nm">1M4_5</td><td class="m">Read</td><td class="mean">V102 up and V103 closed (flush position)</td></tr>
+<tr><td class="ref">10013</td><td class="ref">12</td><td class="nm">1M6</td><td class="m">Read</td><td class="mean">V106 towards downstream station</td></tr>
+<tr><td class="ref">10014</td><td class="ref">13</td><td class="nm">1M7</td><td class="m">Read</td><td class="mean">Mixer / stirrer on</td></tr>
+<tr><td class="ref">10015</td><td class="ref">14</td><td class="nm">-</td><td class="m">-</td><td class="mean">Unused gap. Reads 0</td></tr>
+<tr><td class="ref">10016</td><td class="ref">15</td><td class="nm">1PA_BUSY</td><td class="m">Read</td><td class="mean">Station busy (to the downstream station)</td></tr>
+<tr><td class="ref">10017</td><td class="ref">16</td><td class="nm">Program_Running</td><td class="m">Read</td><td class="mean">An AUTO sequence is running</td></tr>
+<tr><td class="ref">10018</td><td class="ref">17</td><td class="nm">Seq_Fault</td><td class="m">Read</td><td class="mean">Valve position not reached within 5 s. Latched</td></tr>
+<tr><td class="ref">10019</td><td class="ref">18</td><td class="nm">Filter_Alarm</td><td class="m">Read</td><td class="mean">P101 filtering (1M2 on, 1M4_5 off) and F101_Flow between 0.5 l/min and Filter_Alarm_SP for Alarm_Delay_s. Latched</td></tr>
+<tr><td class="ref">10020</td><td class="ref">19</td><td class="nm">LowFlow_Alarm</td><td class="m">Read</td><td class="mean">A commanded pump moves no water: P101 filtering with F101_Flow < 0.5 l/min, or 1M3 on with P102_Flow < 0.5 l/min, for Alarm_Delay_s</td></tr>
+<tr><td class="ref">10021</td><td class="ref">20</td><td class="nm">Level_Sensor_Alarm</td><td class="m">Read</td><td class="mean">Implausible level switches for 2 s: high on while low off (1B2 & !1B3 or 1B4 & !1B5)</td></tr>
+</tbody></table></div>
+</div><aside class="udt"><div class="pn"><span>IGNITION UDT TYPES</span><span class="st">MLPS/FILTRATION</span></div><ul>
+<li><b>StationBase</b><span>Filtration station instance: mode, recipe, sequence step, program state</span></li>
+<li><b>AnalogTransmitter</b><span>B101_Level, B102_Level, F101_Flow, P102_Flow, Filter_Pressure</span></li>
+<li><b>MotorPump</b><span>P101 feed pump, P102 transfer pump</span></li>
+<li><b>Valve</b><span>V102 / V103 / V106 valve positions and limit switches</span></li>
+</ul></aside></div>
+<p class="regnote">Ref is the 5-digit Modicon reference; Addr is the 0-based protocol address. Engineering value = raw value / Scale. Unused addresses inside a table range read 0. Holding register 40021 (Line_Mode) is shared by every station: 0 = Standalone, 1 = Line.</p>
+</div>
+<div class="tabpanel" role="tabpanel" id="st-panel-2" aria-labelledby="st-tab-2" hidden>
+<ul class="regmeta"><li>UNIT ID 2</li><li>PORT 502 ON THE PI (DEV PORT 5021)</li><li>16-BIT UNSIGNED, BIG-ENDIAN</li><li>LINE_MODE: 40021</li></ul>
+<p class="desc" style="margin-bottom:14px">Mixing doses three components from tanks B201, B202 and B203 into mixing tank B204 in recipe proportions. Flow controller FIC201 regulates proportioning pump P201.</p>
+<div class="regcols"><div class="regtables">
+<h4>Input registers &middot; FC 04, READ-ONLY</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>SCALE</th><th>UNIT</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">30001</td><td class="ref">0</td><td class="nm">Raw_Flow</td><td class="m">6553.5</td><td class="m">count</td><td class="m">Read</td><td class="mean">Flow as a raw analog count: 0-65535 = 0-10 V = 0-6 L/min</td></tr>
+<tr><td class="ref">30002</td><td class="ref">1</td><td class="nm">Flow_FI202</td><td class="m">1000</td><td class="m">L/min</td><td class="m">Read</td><td class="mean">Measured flow through FI202</td></tr>
+<tr><td class="ref">30003</td><td class="ref">2</td><td class="nm">B201_Level</td><td class="m">1000</td><td class="m">L</td><td class="m">Read</td><td class="mean">B201 volume</td></tr>
+<tr><td class="ref">30004</td><td class="ref">3</td><td class="nm">B202_Level</td><td class="m">1000</td><td class="m">L</td><td class="m">Read</td><td class="mean">B202 volume</td></tr>
+<tr><td class="ref">30005</td><td class="ref">4</td><td class="nm">B203_Level</td><td class="m">1000</td><td class="m">L</td><td class="m">Read</td><td class="mean">B203 volume</td></tr>
+<tr><td class="ref">30006</td><td class="ref">5</td><td class="nm">B204_Level</td><td class="m">1000</td><td class="m">L</td><td class="m">Read</td><td class="mean">B204 volume</td></tr>
+<tr><td class="ref">30007</td><td class="ref">6</td><td class="nm">Step</td><td class="m">-</td><td class="m">code</td><td class="m">Read</td><td class="mean">0 idle, 1 B201, 2 settle, 3 B202, 4 B203, 5 wait for 3PA_FREE, 6 transfer</td></tr>
+<tr><td class="ref">30008</td><td class="ref">7</td><td class="nm">Program_Running</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Sequence running</td></tr>
+<tr><td class="ref">30009</td><td class="ref">8</td><td class="nm">LowFlow_Alarm</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Dosing flow stayed under 0.5 L/min</td></tr>
+<tr><td class="ref">30010</td><td class="ref">9</td><td class="nm">Tank_Low_Alarm</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Metering tank low-level abort</td></tr>
+<tr><td class="ref">30011</td><td class="ref">10</td><td class="nm">Overflow_Alarm</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Hardwired overflow interlock 2K10 dropped</td></tr>
+<tr><td class="ref">30012</td><td class="ref">11</td><td class="nm">Seq_Fault</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Batch sequence stopped on a fault</td></tr>
+<tr><td class="ref">30013</td><td class="ref">12</td><td class="nm">2K10</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Overflow protection relay energized</td></tr>
+</tbody></table></div>
+<h4>Holding registers &middot; FC 03 READ; FC 06 / 16 WRITE</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>SCALE</th><th>UNIT</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">40001</td><td class="ref">0</td><td class="nm">Mode</td><td class="m">-</td><td class="m">code</td><td class="m">Read/Write</td><td class="mean">0 Manual, 1 AUTO batch, 2 AUTO batch + downstream, 3 AUTO transfer</td></tr>
+<tr><td class="ref">40002</td><td class="ref">1</td><td class="nm">Recipe</td><td class="m">-</td><td class="m">code</td><td class="m">Read/Write</td><td class="mean">1 A (80/10/10), 2 B (75/10/15), 3 C (75/15/10)</td></tr>
+<tr><td class="ref">40003</td><td class="ref">2</td><td class="nm">CV_Pump_Out</td><td class="m">1000</td><td class="m">mV</td><td class="m">Read/Write</td><td class="mean">P201 speed command UA1, 0-10 V. Write is Manual only</td></tr>
+<tr><td class="ref">40004</td><td class="ref">3</td><td class="nm">SetPoint</td><td class="m">1000</td><td class="m">L/min</td><td class="m">Read/Write</td><td class="mean">FIC201 flow setpoint UA2, default 3.000 L/min</td></tr>
+<tr><td class="ref">40005</td><td class="ref">4</td><td class="nm">Batch_L</td><td class="m">1000</td><td class="m">L</td><td class="m">Read/Write</td><td class="mean">Batch size for Recipe A/B/C, default 2.000 L</td></tr>
+<tr><td class="ref">40006</td><td class="ref">5</td><td class="nm">PID_Kp</td><td class="m">1000</td><td class="m">V per L/min</td><td class="m">Read/Write</td><td class="mean">FIC201 proportional gain</td></tr>
+<tr><td class="ref">40007</td><td class="ref">6</td><td class="nm">PID_Ki</td><td class="m">1000</td><td class="m">V/L</td><td class="m">Read/Write</td><td class="mean">FIC201 integral gain</td></tr>
+<tr><td class="ref">40008</td><td class="ref">7</td><td class="nm">PID_Kd</td><td class="m">1000</td><td class="m">V s per L/min</td><td class="m">Read/Write</td><td class="mean">FIC201 derivative gain</td></tr>
+</tbody></table></div>
+<h4>Coils &middot; FC 01 READ; FC 05 / 15 WRITE</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">00001</td><td class="ref">0</td><td class="nm">Cmd_Start</td><td class="m">Write (pulse)</td><td class="mean">Start the selected AUTO recipe or transfer</td></tr>
+<tr><td class="ref">00002</td><td class="ref">1</td><td class="nm">Cmd_Stop</td><td class="m">Write (pulse)</td><td class="mean">Stop: all outputs off</td></tr>
+<tr><td class="ref">00003</td><td class="ref">2</td><td class="nm">Cmd_Fault_Reset</td><td class="m">Write (pulse)</td><td class="mean">Clear latched mixing alarms</td></tr>
+<tr><td class="ref">00004</td><td class="ref">3</td><td class="nm">2M1</td><td class="m">Read (status)</td><td class="mean">Proportioning pump P201 on. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00005</td><td class="ref">4</td><td class="nm">2M2</td><td class="m">Read (status)</td><td class="mean">Downstream pump P202 on. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00006</td><td class="ref">5</td><td class="nm">2M3</td><td class="m">Read (status)</td><td class="mean">Mixing valve V201 open. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00007</td><td class="ref">6</td><td class="nm">2M4</td><td class="m">Read (status)</td><td class="mean">Mixing valve V202 open. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00008</td><td class="ref">7</td><td class="nm">2M5</td><td class="m">Read (status)</td><td class="mean">Mixing valve V203 open. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00009</td><td class="ref">8</td><td class="nm">Unused</td><td class="m">Read (status)</td><td class="mean">Unused (not wired). Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00010</td><td class="ref">9</td><td class="nm">IP_N_FO</td><td class="m">Read (status)</td><td class="mean">Conveyor output. Not coupled in Line mode. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00011</td><td class="ref">10</td><td class="nm">2PA_BUSY</td><td class="m">Read (status)</td><td class="mean">Mixing station busy. Output status mirror; a write is acknowledged and ignored</td></tr>
+</tbody></table></div>
+<h4>Discrete inputs &middot; FC 02, READ-ONLY</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">10001</td><td class="ref">0</td><td class="nm">2B1</td><td class="m">Read</td><td class="mean">Impeller flow sensor active</td></tr>
+<tr><td class="ref">10002</td><td class="ref">1</td><td class="nm">2B2</td><td class="m">Read</td><td class="mean">B201 high (2.7 L)</td></tr>
+<tr><td class="ref">10003</td><td class="ref">2</td><td class="nm">2B3</td><td class="m">Read</td><td class="mean">B201 low (0.5 L)</td></tr>
+<tr><td class="ref">10004</td><td class="ref">3</td><td class="nm">2B4</td><td class="m">Read</td><td class="mean">B202 low (0.5 L)</td></tr>
+<tr><td class="ref">10005</td><td class="ref">4</td><td class="nm">2B5</td><td class="m">Read</td><td class="mean">B203 low (0.5 L)</td></tr>
+<tr><td class="ref">10006</td><td class="ref">5</td><td class="nm">2B6</td><td class="m">Read</td><td class="mean">B204 high (6.0 L)</td></tr>
+<tr><td class="ref">10007</td><td class="ref">6</td><td class="nm">2B7</td><td class="m">Read</td><td class="mean">B204 low (0.05 L)</td></tr>
+<tr><td class="ref">10008</td><td class="ref">7</td><td class="nm">3PA_FREE</td><td class="m">Read</td><td class="mean">Downstream station free</td></tr>
+</tbody></table></div>
+</div><aside class="udt"><div class="pn"><span>IGNITION UDT TYPES</span><span class="st">MLPS/MIXING</span></div><ul>
+<li><b>StationBase</b><span>Mixing station instance: mode, recipe, sequence step, program state</span></li>
+<li><b>AnalogTransmitter</b><span>B201 to B204 levels, Flow_FI202</span></li>
+<li><b>MotorPump</b><span>P201 proportioning pump, P202 downstream pump</span></li>
+<li><b>Valve</b><span>V201, V202, V203 dosing valves</span></li>
+<li><b>PIDLoop</b><span>FIC201 flow control: SetPoint, PID_Kp, PID_Ki, PID_Kd</span></li>
+</ul></aside></div>
+<p class="regnote">Ref is the 5-digit Modicon reference; Addr is the 0-based protocol address. Engineering value = raw value / Scale. Unused addresses inside a table range read 0. Holding register 40021 (Line_Mode) is shared by every station: 0 = Standalone, 1 = Line.</p>
+</div>
+<div class="tabpanel" role="tabpanel" id="st-panel-3" aria-labelledby="st-tab-3" hidden>
+<ul class="regmeta"><li>UNIT ID 3</li><li>PORT 502 ON THE PI (DEV PORT 5022)</li><li>16-BIT UNSIGNED, BIG-ENDIAN</li><li>LINE_MODE: 40021</li></ul>
+<p class="desc" style="margin-bottom:14px">The Reactor heats, stirs, holds and cools the batch in tank B301 according to a temperature recipe. Temperature controller TIC301 drives the heater and cooler.</p>
+<div class="regcols"><div class="regtables">
+<h4>Input registers &middot; FC 04, READ-ONLY</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>SCALE</th><th>UNIT</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">30001</td><td class="ref">0</td><td class="nm">Temperature</td><td class="m">6553.5</td><td class="m">count</td><td class="m">Read</td><td class="mean">Temperature as a raw analog count: 0-65535 = 0-10 V = 0-100 °C</td></tr>
+<tr><td class="ref">30002</td><td class="ref">1</td><td class="nm">Fan_Speed</td><td class="m">6553.5</td><td class="m">count</td><td class="m">Read</td><td class="mean">Fan speed as a raw analog count: 0-65535 = 0-10 V = 0-100 % speed</td></tr>
+<tr><td class="ref">30003</td><td class="ref">2</td><td class="nm">Temp_TI301</td><td class="m">1000</td><td class="m">°C</td><td class="m">Read</td><td class="mean">Measured temperature, °C × 1000</td></tr>
+<tr><td class="ref">30004</td><td class="ref">3</td><td class="nm">B301_Level</td><td class="m">1000</td><td class="m">L</td><td class="m">Read</td><td class="mean">B301 volume</td></tr>
+<tr><td class="ref">30005</td><td class="ref">4</td><td class="nm">Heater_Duty</td><td class="m">10</td><td class="m">%</td><td class="m">Read</td><td class="mean">PID heater demand, percent × 10. The element itself is digital 3M1</td></tr>
+<tr><td class="ref">30006</td><td class="ref">5</td><td class="nm">Step</td><td class="m">-</td><td class="m">code</td><td class="m">Read</td><td class="mean">0 idle, 1 stirring 1, 2 heating 1, 3 stirring 2, 4 heating 2, 5 stirring 3, 6 heating 3, 7 hold, 8 wait for 4PA_FREE, 9 transfer</td></tr>
+<tr><td class="ref">30007</td><td class="ref">6</td><td class="nm">Program_Running</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Sequence running</td></tr>
+<tr><td class="ref">30008</td><td class="ref">7</td><td class="nm">TempHigh_Alarm</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Temperature reached 65 °C. Heater latched off</td></tr>
+<tr><td class="ref">30009</td><td class="ref">8</td><td class="nm">Overflow_Alarm</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">DI_00 high or 3K10 dropped. Filling and heating stop</td></tr>
+<tr><td class="ref">30010</td><td class="ref">9</td><td class="nm">Seq_Fault</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Sequence stopped on a fault</td></tr>
+<tr><td class="ref">30011</td><td class="ref">10</td><td class="nm">3K10</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Overflow protection relay energized</td></tr>
+</tbody></table></div>
+<h4>Holding registers &middot; FC 03 READ; FC 06 / 16 WRITE</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>SCALE</th><th>UNIT</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">40001</td><td class="ref">0</td><td class="nm">Mode</td><td class="m">-</td><td class="m">code</td><td class="m">Read/Write</td><td class="mean">0 Manual, 1 AUTO recipe, 2 AUTO recipe + downstream, 3 AUTO transfer</td></tr>
+<tr><td class="ref">40002</td><td class="ref">1</td><td class="nm">Recipe</td><td class="m">-</td><td class="m">code</td><td class="m">Read/Write</td><td class="mean">1 A (20 s / 30 s, 30/32/34 °C), 2 B (15 s / 15 s, 30/34/38 °C assumed), 3 C (5 s / 20 s, 30/35/30 °C)</td></tr>
+<tr><td class="ref">40003</td><td class="ref">2</td><td class="nm">Fan_Control</td><td class="m">1000</td><td class="m">mV</td><td class="m">Read/Write</td><td class="mean">Cooler fan command, 0-10 V. Write accepted in Manual only</td></tr>
+<tr><td class="ref">40004</td><td class="ref">3</td><td class="nm">SetPoint</td><td class="m">1000</td><td class="m">°C</td><td class="m">Read/Write</td><td class="mean">Temperature setpoint, °C × 1000. Default 30.000 °C</td></tr>
+<tr><td class="ref">40005</td><td class="ref">4</td><td class="nm">PID_Kp</td><td class="m">1000</td><td class="m">1/°C</td><td class="m">Read/Write</td><td class="mean">PID proportional gain. Demand % = 10 × (Kp·error + integral + derivative), clamped 0-100. Default 1.150</td></tr>
+<tr><td class="ref">40006</td><td class="ref">5</td><td class="nm">PID_Ti_s</td><td class="m">1000</td><td class="m">s</td><td class="m">Read/Write</td><td class="mean">PID integral time. Default 28.000 s</td></tr>
+<tr><td class="ref">40007</td><td class="ref">6</td><td class="nm">PID_Tv_s</td><td class="m">1000</td><td class="m">s</td><td class="m">Read/Write</td><td class="mean">PID derivative time. Default 8.000 s</td></tr>
+</tbody></table></div>
+<h4>Coils &middot; FC 01 READ; FC 05 / 15 WRITE</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">00001</td><td class="ref">0</td><td class="nm">Cmd_Start</td><td class="m">Write (pulse)</td><td class="mean">Start the selected AUTO recipe or transfer</td></tr>
+<tr><td class="ref">00002</td><td class="ref">1</td><td class="nm">Cmd_Stop</td><td class="m">Write (pulse)</td><td class="mean">Stop: all outputs off, Fan_Control 0</td></tr>
+<tr><td class="ref">00003</td><td class="ref">2</td><td class="nm">Cmd_Fault_Reset</td><td class="m">Write (pulse)</td><td class="mean">Clear latched reactor alarms</td></tr>
+<tr><td class="ref">00004</td><td class="ref">3</td><td class="nm">3M1</td><td class="m">Read (status)</td><td class="mean">Heating element. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00005</td><td class="ref">4</td><td class="nm">3M2</td><td class="m">Read (status)</td><td class="mean">Cooling pump P301. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00006</td><td class="ref">5</td><td class="nm">3M3</td><td class="m">Read (status)</td><td class="mean">Empty downstream pump P302. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00007</td><td class="ref">6</td><td class="nm">3M4</td><td class="m">Read (status)</td><td class="mean">Mixer. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00008</td><td class="ref">7</td><td class="nm">Unused_O4</td><td class="m">Read (status)</td><td class="mean">Unused. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00009</td><td class="ref">8</td><td class="nm">Unused_O5</td><td class="m">Read (status)</td><td class="mean">Unused. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00010</td><td class="ref">9</td><td class="nm">IP_N_FO_R</td><td class="m">Read (status)</td><td class="mean">Inter-station flag. Always false; no logic attached. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00011</td><td class="ref">10</td><td class="nm">3PA_BUSY</td><td class="m">Read (status)</td><td class="mean">Reactor station busy. Output status mirror; a write is acknowledged and ignored</td></tr>
+</tbody></table></div>
+<h4>Discrete inputs &middot; FC 02, READ-ONLY</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">10001</td><td class="ref">0</td><td class="nm">3B1</td><td class="m">Read</td><td class="mean">Float switch, B301 level HIGH HIGH</td></tr>
+<tr><td class="ref">10002</td><td class="ref">1</td><td class="nm">3B2</td><td class="m">Read</td><td class="mean">B301 level high, capacitive. At least 3 L</td></tr>
+<tr><td class="ref">10003</td><td class="ref">2</td><td class="nm">3B3</td><td class="m">Read</td><td class="mean">B301 level low, capacitive (empty volume 0.3 L)</td></tr>
+<tr><td class="ref">10004</td><td class="ref">3</td><td class="nm">Unused_I3</td><td class="m">Read</td><td class="mean">Unused</td></tr>
+<tr><td class="ref">10005</td><td class="ref">4</td><td class="nm">Unused_I4</td><td class="m">Read</td><td class="mean">Unused</td></tr>
+<tr><td class="ref">10006</td><td class="ref">5</td><td class="nm">Unused_I5</td><td class="m">Read</td><td class="mean">Unused</td></tr>
+<tr><td class="ref">10007</td><td class="ref">6</td><td class="nm">IP_N_FI_R</td><td class="m">Read</td><td class="mean">Inter-station flag. Always false; no logic attached</td></tr>
+<tr><td class="ref">10008</td><td class="ref">7</td><td class="nm">4PA_FREE</td><td class="m">Read</td><td class="mean">Downstream station free</td></tr>
+</tbody></table></div>
+</div><aside class="udt"><div class="pn"><span>IGNITION UDT TYPES</span><span class="st">MLPS/REACTOR</span></div><ul>
+<li><b>StationBase</b><span>Reactor station instance: mode, recipe, sequence step, program state</span></li>
+<li><b>AnalogTransmitter</b><span>Temp_TI301, B301_Level, Heater_Duty</span></li>
+<li><b>MotorPump</b><span>P301 cooling pump, P302 transfer pump</span></li>
+<li><b>Valve</b><span>V301 inlet valve</span></li>
+<li><b>PIDLoop</b><span>TIC301 temperature control: SetPoint, PID_Kp, PID_Ti_s, PID_Tv_s</span></li>
+</ul></aside></div>
+<p class="regnote">Ref is the 5-digit Modicon reference; Addr is the 0-based protocol address. Engineering value = raw value / Scale. Unused addresses inside a table range read 0. Holding register 40021 (Line_Mode) is shared by every station: 0 = Standalone, 1 = Line.</p>
+</div>
+<div class="tabpanel" role="tabpanel" id="st-panel-4" aria-labelledby="st-tab-4" hidden>
+<ul class="regmeta"><li>UNIT ID 4</li><li>PORT 502 ON THE PI (DEV PORT 5023)</li><li>16-BIT UNSIGNED, BIG-ENDIAN</li><li>LINE_MODE: 40021</li></ul>
+<p class="desc" style="margin-bottom:14px">Bottling fills metering tank B402 from main tank B401 under level control, then doses bottles on the conveyor.</p>
+<div class="regcols"><div class="regtables">
+<h4>Input registers &middot; FC 04, READ-ONLY</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>SCALE</th><th>UNIT</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">30001</td><td class="ref">0</td><td class="nm">Raw_Level</td><td class="m">6553.5</td><td class="m">count</td><td class="m">Read</td><td class="mean">Unconditioned level sensor signal as a raw analog count, 0-65535 = 0-10 V (0-10 V = 0-3 L)</td></tr>
+<tr><td class="ref">30002</td><td class="ref">1</td><td class="nm">B402_Level</td><td class="m">1000</td><td class="m">L</td><td class="m">Read</td><td class="mean">Metering tank B402 volume</td></tr>
+<tr><td class="ref">30003</td><td class="ref">2</td><td class="nm">B401_Level</td><td class="m">1000</td><td class="m">L</td><td class="m">Read</td><td class="mean">Main tank B401 volume</td></tr>
+<tr><td class="ref">30004</td><td class="ref">3</td><td class="nm">Bottles_Filled</td><td class="m">1</td><td class="m">bottles</td><td class="m">Read</td><td class="mean">Bottles finished in this run</td></tr>
+<tr><td class="ref">30005</td><td class="ref">4</td><td class="nm">Step</td><td class="m">-</td><td class="m">code</td><td class="m">Read</td><td class="mean">0 idle, 1 FillMetering, 2 WaitBottle, 3 Separate, 4 Dosing, 5 Convey, 6 RemoveBottle, 7 RecipeReady</td></tr>
+<tr><td class="ref">30006</td><td class="ref">5</td><td class="nm">Program_Running</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Sequence running</td></tr>
+<tr><td class="ref">30007</td><td class="ref">6</td><td class="nm">Overflow_Alarm</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Hardwired overflow interlock 4K10 dropped. 4B10 and 4B11 are not PLC inputs</td></tr>
+<tr><td class="ref">30008</td><td class="ref">7</td><td class="nm">4K10</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Overflow protection relay energized</td></tr>
+<tr><td class="ref">30009</td><td class="ref">8</td><td class="nm">Seq_Fault</td><td class="m">1</td><td class="m">-</td><td class="m">Read</td><td class="mean">Sequence stopped on a fault</td></tr>
+</tbody></table></div>
+<h4>Holding registers &middot; FC 03 READ; FC 06 / 16 WRITE</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>SCALE</th><th>UNIT</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">40001</td><td class="ref">0</td><td class="nm">Mode</td><td class="m">-</td><td class="m">code</td><td class="m">Read/Write</td><td class="mean">0 Manual, 1 AUTO batch, 2 AUTO continuous</td></tr>
+<tr><td class="ref">40002</td><td class="ref">1</td><td class="nm">Recipe</td><td class="m">-</td><td class="m">code</td><td class="m">Read/Write</td><td class="mean">Recipe: 1 = A, 2 = B, 3 = C, 4 = D</td></tr>
+<tr><td class="ref">40003</td><td class="ref">2</td><td class="nm">Pump_Output</td><td class="m">1000</td><td class="m">mV</td><td class="m">Read/Write</td><td class="mean">Variable-speed pump output, 0-10 V. Write accepted in Manual only</td></tr>
+<tr><td class="ref">40004</td><td class="ref">3</td><td class="nm">SetPoint</td><td class="m">1000</td><td class="m">L</td><td class="m">Read/Write</td><td class="mean">B402 level setpoint. Continuous default 1.000 L. Batch is count × quantity</td></tr>
+<tr><td class="ref">40005</td><td class="ref">4</td><td class="nm">PID_Kp</td><td class="m">1000</td><td class="m">V/L</td><td class="m">Read/Write</td><td class="mean">B402 level proportional gain</td></tr>
+<tr><td class="ref">40006</td><td class="ref">5</td><td class="nm">PID_Ti_s</td><td class="m">1</td><td class="m">s</td><td class="m">Read/Write</td><td class="mean">B402 level integral time</td></tr>
+<tr><td class="ref">40007</td><td class="ref">6</td><td class="nm">PID_Tv_s</td><td class="m">1000</td><td class="m">s</td><td class="m">Read/Write</td><td class="mean">B402 level derivative time</td></tr>
+<tr><td class="ref">40008</td><td class="ref">7</td><td class="nm">Bottle_Count</td><td class="m">1</td><td class="m">bottles</td><td class="m">Read/Write</td><td class="mean">Bottles in this run. Batch defaults are the recipe counts. Write 1-60 to override</td></tr>
+</tbody></table></div>
+<h4>Coils &middot; FC 01 READ; FC 05 / 15 WRITE</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">00001</td><td class="ref">0</td><td class="nm">Cmd_Start</td><td class="m">Write (pulse)</td><td class="mean">Start the selected batch or continuous recipe</td></tr>
+<tr><td class="ref">00002</td><td class="ref">1</td><td class="nm">Cmd_Stop</td><td class="m">Write (pulse)</td><td class="mean">Stop: every actuator off and Pump_Output 0</td></tr>
+<tr><td class="ref">00003</td><td class="ref">2</td><td class="nm">Cmd_Fault_Reset</td><td class="m">Write (pulse)</td><td class="mean">Clear latched bottling alarms</td></tr>
+<tr><td class="ref">00004</td><td class="ref">3</td><td class="nm">4M1</td><td class="m">Read (status)</td><td class="mean">4M1 (Pump P401). Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00005</td><td class="ref">4</td><td class="nm">4M2</td><td class="m">Read (status)</td><td class="mean">4M2 (Solenoid Filling Valve). Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00006</td><td class="ref">5</td><td class="nm">4M3</td><td class="m">Read (status)</td><td class="mean">Conveyors 1 and 2 (one output drives both). Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00007</td><td class="ref">6</td><td class="nm">4M4</td><td class="m">Read (status)</td><td class="mean">Pneumatic bottle separator. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00008</td><td class="ref">7</td><td class="nm">Unused_DO4</td><td class="m">Read (status)</td><td class="mean">Unused. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00009</td><td class="ref">8</td><td class="nm">Unused_DO5</td><td class="m">Read (status)</td><td class="mean">Unused. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00010</td><td class="ref">9</td><td class="nm">IP_N_FO</td><td class="m">Read (status)</td><td class="mean">Conveyor busy output. Follows the conveyor running. Output status mirror; a write is acknowledged and ignored</td></tr>
+<tr><td class="ref">00011</td><td class="ref">10</td><td class="nm">4PA_BUSY</td><td class="m">Read (status)</td><td class="mean">Bottling station busy. Output status mirror; a write is acknowledged and ignored</td></tr>
+</tbody></table></div>
+<h4>Discrete inputs &middot; FC 02, READ-ONLY</h4>
+<div class="tblscroll"><table class="reg"><thead><tr><th>REF</th><th>ADDR</th><th>NAME</th><th>ACCESS</th><th>MEANING</th></tr></thead><tbody>
+<tr><td class="ref">10001</td><td class="ref">0</td><td class="nm">4B1</td><td class="m">Read</td><td class="mean">Ultrasonic sensor, metering tank B402 level high (comparator OK when B402 is at the current setpoint)</td></tr>
+<tr><td class="ref">10002</td><td class="ref">1</td><td class="nm">4B2</td><td class="m">Read</td><td class="mean">Proximity sensor, main tank B401 level high</td></tr>
+<tr><td class="ref">10003</td><td class="ref">2</td><td class="nm">4B3</td><td class="m">Read</td><td class="mean">Proximity sensor, main tank B401 level low</td></tr>
+<tr><td class="ref">10004</td><td class="ref">3</td><td class="nm">4B4</td><td class="m">Read</td><td class="mean">Optical sensor, bottle at conveyor start</td></tr>
+<tr><td class="ref">10005</td><td class="ref">4</td><td class="nm">4B5</td><td class="m">Read</td><td class="mean">Light barrier, bottle at filling position</td></tr>
+<tr><td class="ref">10006</td><td class="ref">5</td><td class="nm">4B6</td><td class="m">Read</td><td class="mean">Light barrier, bottle at conveyor end</td></tr>
+<tr><td class="ref">10007</td><td class="ref">6</td><td class="nm">IP_N_FI</td><td class="m">Read</td><td class="mean">Upstream-station flag. Always false; no logic attached</td></tr>
+<tr><td class="ref">10008</td><td class="ref">7</td><td class="nm">4PA_FREE</td><td class="m">Read</td><td class="mean">Downstream station free</td></tr>
+</tbody></table></div>
+</div><aside class="udt"><div class="pn"><span>IGNITION UDT TYPES</span><span class="st">MLPS/BOTTLING</span></div><ul>
+<li><b>StationBase</b><span>Bottling station instance: mode, recipe, sequence step, program state</span></li>
+<li><b>AnalogTransmitter</b><span>B401_Level, B402_Level, Bottles_Filled</span></li>
+<li><b>MotorPump</b><span>P401 fill pump</span></li>
+<li><b>Valve</b><span>4M2 solenoid filling valve, 4M4 bottle separator</span></li>
+<li><b>PIDLoop</b><span>B402 metering-tank level control: SetPoint, PID_Kp, PID_Ti_s, PID_Tv_s</span></li>
+</ul></aside></div>
+<p class="regnote">Ref is the 5-digit Modicon reference; Addr is the 0-based protocol address. Engineering value = raw value / Scale. Unused addresses inside a table range read 0. Holding register 40021 (Line_Mode) is shared by every station: 0 = Standalone, 1 = Line.</p>
+</div>
+  </div>
+</section>
+
+<!-- 06 Specs -->
+<section class="ps" id="specs">
+  <div class="sec-head"><h2>Technical specifications</h2><span class="no">06</span></div>
+  <table class="spec">
+    <tr><th>STATIONS</th><td>Filtration, Mixing, Reactor, Bottling, coupled in Line mode by a busy/free handshake with batch hand-offs</td></tr>
+    <tr><th>3D DIGITAL TWIN</th><td>Three.js Full-Plant view and station close-ups with live flow animation, part cards and a guided tour</td></tr>
+    <tr><th>HMI</th><td>ISA-101 High-Performance HMI: Control Room line overview, station pages, equipment faceplates and trends; muted colors for normal operation, color plus text for abnormal states</td></tr>
+    <tr><th>ALARMS</th><td>ISA-18.2 alarm management: priority, acknowledge, shelving and silence. Alarms track active, acknowledged, shelved and silenced states; an alarm that returns to normal before it is acknowledged stays listed until it is acknowledged, and the banner puts unacknowledged alarms ahead of acknowledged ones. Station alarm bits published on Modbus</td></tr>
+    <tr><th>PID LOOPS</th><td>3 loops: Mixing flow control (FIC201), Reactor temperature control (TIC301), Bottling metering-tank level control; setpoints and tuning readable and writable over Modbus</td></tr>
+    <tr><th>PHYSICS</th><td>Continuous tank levels, flows, pressure and temperature plus discrete I/O and sequence steps; simulation engine step every 50 ms</td></tr>
+    <tr><th>PROTOCOL</th><td>Modbus TCP, 4 independent servers with unit IDs 1 to 4; port 502 on the Raspberry Pi, ports 5020-5023 on a development computer</td></tr>
+    <tr><th>LINE MODE</th><td>Holding register 40021 on every station (0 = Standalone, 1 = Line)</td></tr>
+    <tr><th>IGNITION</th><td>Ignition 8.1 Perspective (optional): 9 reusable UDTs, 307 resolved tags, Power Chart historian trends, one Modbus TCP device per station</td></tr>
+    <tr><th>VTSCADA</th><td>Also tested with VTScada over standard Modbus TCP to verify clean register mapping</td></tr>
+    <tr><th>TRAINING</th><td>11 scored scenarios: 5 Operator fault-troubleshooting scenarios and 6 Integrator commissioning exercises; attempts stored with track, scenario, score and time</td></tr>
+    <tr><th>DEPLOYMENT</th><td>Hardware-agnostic, three ways: single-PC standalone over localhost (simulator, browser HMIs and optional SCADA on one laptop or lab workstation); two-PC LAN split over Ethernet (plant server on PC 1, Ignition, VTScada or any Modbus TCP client on PC 2); or an optional headless Raspberry Pi 5 appliance over Ethernet, as shown in the bench demo</td></tr>
+    <tr><th>SOFTWARE</th><td>Node.js process engine, WebSocket server, Three.js viewer, C port of the plant model and Modbus TCP server (libmodbus)</td></tr>
+    <tr><th>TESTING</th><td>Spec-driven, test-verified development; automated test suite covering simulation models, Modbus servers and maps, HMIs, Line mode, faults and Training Mode</td></tr>
+  </table>
+</section>
+
+<!-- 07 Scope -->
+<section class="ps" id="scope">
+  <div class="sec-head"><h2>Engineering scope &amp; constraints</h2><span class="no">07</span></div>
+  <div class="notes frame"><span class="mk"></span>
+    <div class="pn"><span>NOTES:</span><span>DWG RC-101 &middot; UNLESS OTHERWISE SPECIFIED</span></div>
+    <ol>
+      <li><span><b>Simulated plant.</b> Plant physics and PLC logic are simulated in software and run on a standard PC or an optional Raspberry Pi 5 over Ethernet/Modbus TCP. There is no wired physical I/O or hardware PLC.</span></li>
+      <li><span><b>Hidden fault injection.</b> Fault injection controls are intentionally hidden from Modbus TCP registers, so SCADA trainees must diagnose abnormal behavior from process symptoms and alarms rather than reading a hidden fault flag.</span></li>
+      <li><span><b>Optional SCADA.</b> The SCADA connection is optional; the simulator runs standalone in a browser or kiosk and speaks standard Modbus TCP to any compatible client.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Access -->
+<div class="access frame" id="access"><span class="mk"></span>
+  <p>Public showcase and documentation repo. Full source code or a live walkthrough is available on request for hiring managers, controls teams, and academic lab pilots.</p>
+  <p>To request access, contact Rafael Cruz on <a href="https://www.linkedin.com/in/rafaelcz222/">LinkedIn</a>, by email (<a href="mailto:rafaelcruz08@gmail.com">rafaelcruz08@gmail.com</a>), or on GitHub (<a href="https://github.com/rafaeluzzi">@rafaeluzzi</a>).</p>
+  <div class="btns">
+    <a class="btn primary" href="https://www.linkedin.com/in/rafaelcz222/">Request Access (LinkedIn)</a>
+    <a class="btn" href="mailto:rafaelcruz08@gmail.com">Email</a>
+    <a class="btn" href="https://github.com/rafaeluzzi/scada-process-simulator">Showcase Repo</a>
+    <a class="btn back" href="../../index.html#projects">&larr; Back to projects</a>
+  </div>
+</div>
+
+<div class="backrow"></div>
+
+<div class="titleblock">
+  <div><span class="lbl">TITLE</span>MULTI-LOOP PROCESS SIMULATOR<br><span style="color:var(--dim)">3D Digital Twin &amp; SCADA Trainer &middot; Rafael Cruz</span></div>
+  <div><span class="lbl">CONTACT</span>LINKEDIN: <a href="https://www.linkedin.com/in/rafaelcz222/">linkedin.com/in/rafaelcz222</a><br>EMAIL: <a href="mailto:rafaelcruz08@gmail.com">rafaelcruz08@gmail.com</a><br>GITHUB: <a href="https://github.com/rafaeluzzi">github.com/rafaeluzzi</a><br>REPO: <a href="https://github.com/rafaeluzzi/scada-process-simulator">scada-process-simulator</a></div>
+  <div><span class="lbl">DWG NO. / REV</span>RC-101 / B<br><span class="lbl" style="margin-top:6px">SCALE</span>NTS</div>
+</div>
+<p class="credit-line">Layout inspired by the <a href="https://lowinertia.com">Free-To-Engineer</a> portfolio template by lowinertia.com, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div></div>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-cap">
+  <div class="box"><div class="in">
+    <div class="pn"><span id="lb-no">FIG.</span><span class="ctrls"><button type="button" id="lb-prev">&larr; Prev</button><button type="button" id="lb-next">Next &rarr;</button><button type="button" id="lb-close">Close &times;</button></span></div>
+    <div class="imgwrap"><img id="lb-img" src="img/01-line-3d-overview.png" alt=""></div>
+    <p class="cap" id="lb-cap"><b>CAPTION</b><span id="lb-text"></span></p>
+  </div></div>
+</div>
+
+<script>
+(function(){
+  // Tabs helper
+  function setupTabs(list){
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    function select(t, focus){
+      tabs.forEach(function(x){
+        var on = x === t;
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+        x.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(x.getAttribute('aria-controls'));
+        if (p) p.hidden = !on;
+      });
+      if (focus) t.focus();
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ select(t); });
+      t.addEventListener('keydown', function(e){
+        var n = null;
+        if (e.key === 'ArrowRight') n = tabs[(i+1) % tabs.length];
+        if (e.key === 'ArrowLeft') n = tabs[(i-1+tabs.length) % tabs.length];
+        if (e.key === 'Home') n = tabs[0];
+        if (e.key === 'End') n = tabs[tabs.length-1];
+        if (n) { e.preventDefault(); select(n, true); }
+      });
+    });
+  }
+  document.querySelectorAll('[role="tablist"]').forEach(setupTabs);
+
+  // Video chapters
+  var video = document.getElementById('demo-video');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chapters .chip'));
+  function activeChapter(){
+    var t = video.currentTime + 0.25, idx = 0;
+    chips.forEach(function(c, i){ if (t >= parseFloat(c.dataset.t)) idx = i; });
+    chips.forEach(function(c, i){ if (i === idx) c.setAttribute('aria-current','true'); else c.removeAttribute('aria-current'); });
+  }
+  function seekTo(t, play){
+    var go = function(){ try { video.currentTime = t; } catch(e) {} if (play) { var p = video.play(); if (p && p.catch) p.catch(function(){}); } activeChapter(); };
+    if (video.readyState >= 1) go(); else { video.addEventListener('loadedmetadata', go, {once:true}); video.load(); }
+  }
+  document.querySelectorAll('.chip[data-t]').forEach(function(c){
+    c.addEventListener('click', function(){ seekTo(parseFloat(c.dataset.t), true); });
+  });
+  video.addEventListener('timeupdate', activeChapter);
+  video.addEventListener('seeked', activeChapter);
+  activeChapter();
+  var wd = document.getElementById('watch-demo');
+  wd.addEventListener('click', function(e){
+    e.preventDefault();
+    document.getElementById('demo').scrollIntoView({behavior:'smooth', block:'start'});
+    history.replaceState(null, '', '#demo');
+    var p = video.play(); if (p && p.catch) p.catch(function(){});
+  });
+
+  // Gallery filters
+  var fbtns = Array.prototype.slice.call(document.querySelectorAll('#filters .chip'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('#gal .gitem'));
+  fbtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.dataset.f;
+      fbtns.forEach(function(x){ var on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) x.setAttribute('aria-current','true'); else x.removeAttribute('aria-current'); });
+      items.forEach(function(it){ var cats = it.dataset.cat.split(' '); it.hidden = !(f === 'all' || cats.indexOf(f) !== -1); });
+    });
+  });
+
+  // Lightbox
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbText = document.getElementById('lb-text'), lbNo = document.getElementById('lb-no');
+  var pics = [], cur = 0, lastFocus = null;
+  function visiblePics(b0){
+    var all = Array.prototype.slice.call(document.querySelectorAll('.picbtn'));
+    var g = b0.closest('.gitem'), t = b0.closest('.shots2');
+    return all.filter(function(b){
+      if (g) { var fig = b.closest('.gitem'); return !!fig && !fig.hidden; }
+      if (t) return b.closest('.shots2') === t;
+      return b === b0;
+    });
+  }
+  function show(i){
+    cur = (i + pics.length) % pics.length;
+    var b = pics[cur], img = b.querySelector('img');
+    lbImg.src = b.dataset.img; lbImg.alt = img ? img.alt : '';
+    lbText.innerHTML = b.dataset.cap || '';
+    var fig = b.closest('figure'); var lab = fig ? fig.querySelector('.cap b') : null;
+    lbNo.textContent = (lab ? lab.textContent : 'FIG.') + '  (' + (cur+1) + ' / ' + pics.length + ')';
+  }
+  function openLb(b){
+    pics = visiblePics(b);
+    var i = pics.indexOf(b); if (i < 0) { pics = [b]; i = 0; }
+    lastFocus = b; show(i);
+    lb.hidden = false; document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+  function closeLb(){ lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  document.querySelectorAll('.picbtn').forEach(function(b){ b.addEventListener('click', function(){ openLb(b); }); });
+  document.getElementById('lb-prev').addEventListener('click', function(){ show(cur-1); });
+  document.getElementById('lb-next').addEventListener('click', function(){ show(cur+1); });
+  document.getElementById('lb-close').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') show(cur-1);
+    if (e.key === 'ArrowRight') show(cur+1);
+    if (e.key === 'Tab') {
+      var f = Array.prototype.slice.call(lb.querySelectorAll('button'));
+      var first = f[0], last = f[f.length-1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  var root = document.documentElement, btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function paint(){
+    var bp = root.getAttribute('data-theme') === 'blueprint';
+    btn.setAttribute('aria-pressed', bp ? 'true' : 'false');
+    btn.querySelector('[data-tm="paper"]').className = bp ? '' : 'on';
+    btn.querySelector('[data-tm="blueprint"]').className = bp ? 'on' : '';
+  }
+  btn.addEventListener('click', function(){
+    var bp = root.getAttribute('data-theme') === 'blueprint';
+    if (bp) root.removeAttribute('data-theme'); else root.setAttribute('data-theme','blueprint');
+    try { localStorage.setItem('rc-portfolio-theme', bp ? 'paper' : 'blueprint'); } catch(e){}
+    paint();
+  });
+  window.addEventListener('storage', function(e){
+    if (e.key !== 'rc-portfolio-theme') return;
+    if (e.newValue === 'paper') root.removeAttribute('data-theme'); else root.setAttribute('data-theme','blueprint');
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
