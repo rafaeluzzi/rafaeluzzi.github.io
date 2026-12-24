@@ -257,6 +257,10 @@ a.btn:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline
 /* video */
 .video .stage{background:#0d0f11}
 .video .stage video{width:100%;height:100%;display:block;object-fit:contain;background:#0d0f11}
+.vid-play-overlay{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.92);background:rgba(14,36,61,.78);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.38);transition:transform .16s ease,background .16s ease}
+.vid-play-overlay:hover,.vid-play-overlay:focus-visible{transform:scale(1.07);background:rgba(31,78,121,.92);outline:none}
+.vid-play-overlay[hidden]{display:none}
+.vid-play-overlay svg{width:24px;height:24px;margin-left:3px;fill:currentColor}
 .chapters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
 .chip{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border:1px solid var(--line2);background:rgba(255,255,255,.55);color:var(--dim);cursor:pointer;position:relative}
 .chip .tc{color:var(--accent);margin-right:7px}
@@ -523,6 +527,7 @@ html[data-theme="blueprint"] .diagram svg marker path{fill:#cfe6fb}
         <source src="media/mlps-demo-1080p.mp4" type="video/mp4">
         Your browser does not support the video tag. <a href="media/mlps-demo-1080p.mp4">Download the demo video</a>.
       </video>
+      <button type="button" class="vid-play-overlay" id="demo-play-btn" aria-label="Play Multi-Loop Process Simulator demo video"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg></button>
     </div>
   </div>
   <div class="chapters" id="chapters" aria-label="Demo video chapters">
@@ -1189,5 +1194,6 @@ html[data-theme="blueprint"] .diagram svg marker path{fill:#cfe6fb}
   paint();
 })();
 </script>
+<script>(function(){var v=document.getElementById("demo-video"),b=document.getElementById("demo-play-btn");if(!v||!b)return;b.addEventListener("click",function(){v.play();});v.addEventListener("play",function(){b.hidden=true;});v.addEventListener("ended",function(){b.hidden=false;});})();</script>
 </body>
 </html>
