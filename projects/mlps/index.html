@@ -469,6 +469,14 @@ html[data-theme="blueprint"] .diagram svg marker path{fill:#cfe6fb}
 .topocard h3{font-family:var(--cond);font-weight:600;font-size:25px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px;line-height:1.1}
 .topocard p{margin:0;font-size:15.5px;color:var(--desc)}
 @media (max-width:900px){.topo{grid-template-columns:1fr;gap:18px}}
+
+/* mobile: demo video first, right under the nav (desktop unchanged) */
+@media (max-width:768px){
+  .inner{display:flex;flex-direction:column}
+  .inner > nav{order:-2}
+  .inner > #demo{order:-1;padding-top:16px;padding-bottom:28px;border-bottom:1px solid var(--line2)}
+  .inner > #demo .video .stage{margin:6px}
+}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rafaelcruz.dev/projects/mlps/">
@@ -1195,6 +1203,48 @@ html[data-theme="blueprint"] .diagram svg marker path{fill:#cfe6fb}
 })();
 </script>
 <script>(function(){var v=document.getElementById("demo-video"),b=document.getElementById("demo-play-btn");if(!v||!b)return;b.addEventListener("click",function(){v.play();});v.addEventListener("play",function(){b.hidden=true;});v.addEventListener("ended",function(){b.hidden=false;});})();</script>
+<script>
+/* Mobile: tapping play on the demo video opens it full screen. Desktop keeps inline playback. */
+(function(){
+  var v=document.getElementById("demo-video");
+  if(!v)return;
+  function isMobile(){
+    try{
+      return window.matchMedia("(max-width: 768px)").matches ||
+        (window.matchMedia("(pointer: coarse)").matches && window.matchMedia("(hover: none)").matches);
+    }catch(e){return window.innerWidth<=768;}
+  }
+  var lastFs=0;
+  function goFull(){
+    if(!isMobile())return;
+    // The overlay tap and the play event both land here; only act once per tap.
+    var now=Date.now();
+    if(now-lastFs<1000)return;
+    lastFs=now;
+    if(document.fullscreenElement===v||v.webkitDisplayingFullscreen)return;
+    var iosFs=typeof v.webkitEnterFullscreen==="function"&&(v.webkitSupportsFullscreen!==false);
+    var stdFs=typeof v.requestFullscreen==="function"&&document.fullscreenEnabled!==false;
+    // iPhone Safari has no element Fullscreen API for video; use the native iOS player instead.
+    if(iosFs&&(!stdFs||/iP(hone|od)/.test(navigator.userAgent))){
+      try{v.webkitEnterFullscreen();return;}catch(e){}
+    }
+    if(stdFs){
+      try{
+        var p=v.requestFullscreen();
+        if(p&&p.catch)p.catch(function(){if(iosFs){try{v.webkitEnterFullscreen();}catch(e){}}});
+      }catch(e){if(iosFs){try{v.webkitEnterFullscreen();}catch(e2){}}}
+    }else if(iosFs){
+      try{v.webkitEnterFullscreen();}catch(e){}
+    }
+  }
+  // Call from the tap itself so iOS still counts it as a user gesture.
+  var btn=document.getElementById("demo-play-btn");
+  if(btn)btn.addEventListener("click",goFull);
+  document.querySelectorAll('.chip[data-t], #watch-demo').forEach(function(el){el.addEventListener("click",goFull);});
+  // Native controls play button, and any other start of playback.
+  v.addEventListener("play",goFull);
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "29f523e560704640b823f3c66517348f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
