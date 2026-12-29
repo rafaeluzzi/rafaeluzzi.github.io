@@ -473,8 +473,16 @@ html[data-theme="blueprint"] .diagram svg marker path{fill:#cfe6fb}
 /* mobile: demo video first, right under the nav (desktop unchanged) */
 @media (max-width:768px){
   .inner{display:flex;flex-direction:column}
-  .inner > nav{order:-2}
+  .inner > nav{order:-5}
+  /* let the header's children be ordered individually: identity lines + title above the video */
+  .inner > header.phead, .inner > header.phead > div{display:contents}
+  .phead .crumb{order:-4;padding-top:40px}
+  .phead .dwg{order:-3}
+  .phead h1{order:-2}
   .inner > #demo{order:-1;padding-top:16px;padding-bottom:28px;border-bottom:1px solid var(--line2)}
+  .phead .role{padding-top:28px}
+  .phead > aside.idplate{margin-top:26px;margin-bottom:40px}
+  .inner > #deployment{border-top:1px solid var(--line2)}
   .inner > #demo .video .stage{margin:6px}
 }
 </style>
